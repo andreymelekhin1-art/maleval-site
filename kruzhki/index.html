@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Печать на кружке — Малевал</title>
+<style>
+  *{box-sizing:border-box}
+  :root{--ink:#111;--muted:#6b6b6b;--line:#e6e4dd;--accent:#C7FF00;--pink:#FF2EB3;--bg:#f6f5f1}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+  .wrap{max-width:720px;margin:0 auto;padding:16px 16px 70px}
+  h1{font-size:22px;margin:4px 0 2px}
+  .sub{color:var(--muted);font-size:13px;margin:0 0 16px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;background:#111;color:#fff;font-weight:700;border-radius:12px;padding:13px 18px;cursor:pointer;width:100%}
+  .btn.pink{background:var(--pink)}
+  .btn.lime{background:var(--accent);color:#111}
+  .btn.ghost{background:#fff;color:#111;border:1px solid var(--line)}
+  .btn.sm{padding:10px 14px;width:auto;font-size:14px}
+  .row{display:flex;gap:10px;flex-wrap:wrap}
+  .row>*{flex:1 1 140px}
+  .drop{border:2px dashed #d7d4ca;border-radius:16px;padding:30px 16px;text-align:center;color:var(--muted);cursor:pointer;background:#fafafa}
+  .drop b{color:#111}
+  label.fld{display:block;font-size:13px;color:var(--muted);margin:0 0 6px}
+  .mugtypes{display:flex;gap:10px;flex-wrap:wrap}
+  .mugtypes button{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fff;border-radius:12px;padding:8px 12px;cursor:pointer;font:inherit}
+  .mugtypes button.on{outline:2px solid var(--accent);outline-offset:2px}
+  .mugtypes .sw{width:18px;height:18px;border-radius:50%;border:1px solid #ccc;background:#fff}
+  .preview{text-align:center}
+  .preview canvas{max-width:100%;height:auto;border-radius:12px}
+  .stage{position:relative;width:100%;max-width:560px;margin:10px auto 0;touch-action:none;user-select:none}
+  .paBox{position:relative;margin:0 auto;background:#fff;border:1px solid var(--line);overflow:hidden;border-radius:8px;box-shadow:0 4px 18px rgba(0,0,0,.08)}
+  .paBox canvas{position:absolute;top:0;left:0}
+  .guides{position:absolute;inset:0;pointer-events:none}
+  .hint{font-size:12px;color:var(--muted);margin:8px 0 0;text-align:center}
+  .toolrow{display:flex;align-items:center;gap:10px;margin:12px 0 2px}
+  .toolrow label{font-size:13px;color:var(--muted);white-space:nowrap}
+  .toolrow input[type=range]{flex:1}
+  .qty{display:flex;align-items:center;gap:12px}
+  .qty button{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:20px;cursor:pointer}
+  .qty b{min-width:28px;text-align:center;font-size:18px}
+  .hidden{display:none}
+  .status{font-size:13px;color:var(--muted);text-align:center;min-height:18px;margin:8px 0}
+  .note{background:#f1f0eb;border-radius:12px;padding:10px 12px;font-size:13px;color:#555;margin-top:12px}
+  footer{color:var(--muted);font-size:12px;text-align:center;margin-top:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Печать на кружке 🍵</h1>
+  <p class="sub">Загрузите фото, разместите его на кружке и закажите. Всё прямо в браузере.</p>
+
+  <!-- превью кружки -->
+  <div class="card preview">
+    <canvas id="mug" width="1000" height="760"></canvas>
+    <div class="status" id="status">Загрузите фото — и увидите кружку с вашим дизайном</div>
+  </div>
+
+  <!-- загрузка -->
+  <div class="card" id="cardUpload">
+    <label class="fld">Тип кружки</label>
+    <div class="mugtypes" id="mugtypes">
+      <button data-m="white" class="on"><span class="sw"></span> Белая стандарт</button>
+      <button data-m="green"><span class="sw" style="background:#3aa655"></span> Новогодняя</button>
+    </div>
+    <div class="drop" id="drop" style="margin-top:14px">
+      <div style="font-size:26px">🖼️</div>
+      <div><b>Загрузите фото</b> из галереи или снимите камерой</div>
+      <div style="font-size:12px;margin-top:4px">JPG, PNG, HEIC · лучше горизонтальное</div>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn" id="btnGallery">🖼️ Из галереи</button>
+      <button class="btn ghost" id="btnCamera">📷 Камера</button>
+    </div>
+    <input type="file" id="file" accept="image/*" class="hidden">
+  </div>
+
+  <!-- редактор развёртки -->
+  <div class="card hidden" id="cardEdit">
+    <label class="fld">Разместите фото на области печати (развёртка кружки)</label>
+    <div class="stage" id="stage">
+      <div class="paBox" id="paBox">
+        <canvas id="cv"></canvas>
+        <svg class="guides" id="guides" preserveAspectRatio="none"></svg>
+      </div>
+    </div>
+    <p class="hint">Один палец — двигать, два пальца — масштаб. Фото закрывает всю область печати.</p>
+
+    <div class="toolrow">
+      <label>Масштаб</label>
+      <input type="range" id="zoom" min="1" max="4" step="0.005" value="1">
+      <button class="btn ghost sm" id="reset">Сброс</button>
+    </div>
+
+    <label class="fld" style="margin-top:12px">Количество</label>
+    <div class="qty">
+      <button id="qminus">−</button><b id="qval">1</b><button id="qplus">+</button>
+      <span style="color:#888;font-size:13px">шт</span>
+    </div>
+
+    <div class="row" style="margin-top:14px">
+      <button class="btn pink" id="order">Оформить заказ</button>
+      <button class="btn lime" id="dl">Скачать макет</button>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <button class="btn ghost" id="again">Другое фото</button>
+    </div>
+    <div class="note" id="orderNote" hidden></div>
+  </div>
+
+  <footer>Малевал · печать на кружках · область печати 200×85 мм, 300 dpi</footer>
+</div>
+
+<script type="module">
+const DPI=300, MAXDIM=1600;
+const mm2px = mm => Math.round(mm/25.4*DPI);
+function smoothstep(a,b,x){ let t=(x-a)/(b-a); t=t<0?0:t>1?1:t; return t*t*(3-2*t); }
+function rotPt(px,py,a){ const c=Math.cos(a),s=Math.sin(a); return {x:c*px-s*py, y:s*px+c*py}; }
+const $ = s => document.getElementById(s);
+
+// область печати (развёртка) 200×85 мм
+const PA = { w: mm2px(200), h: mm2px(85) };   // 2362 × 1004
+
+// конфиги кружек: область печати (доли), изгиб; mask:true — окно под фото по зелёной заливке
+const MUGS = {
+  white: { src:'mug-white.png', region:{ x:0.271, y:0.391, w:0.427, h:0.367 }, curve:0.5, bowTop:0.0111, bowBot:0.0215 },
+  green: { src:'mug-green.jpg', mask:true, region:{ x:0.2927, y:0.417, w:0.626, h:0.4325 }, curve:0.4, bowTop:0.013, bowBot:0.022 }
+};
+let MUG = MUGS.white;
+
+let base=null, bw=0, bh=0;                      // загруженное фото (даунскейл)
+let view={ cx:0, cy:0, scale:1 };               // размещение фото в области печати
+let dispScale=1, qty=1;
+
+const cv=$('cv'), ctx=cv.getContext('2d');
+const paBox=$('paBox'), guides=$('guides');
+const mug=$('mug'), mctx=mug.getContext('2d');
+let mugImg=null;
+const designBuf=document.createElement('canvas'), dctx=designBuf.getContext('2d');
+const maskCv=document.createElement('canvas'), maskCtx=maskCv.getContext('2d');   // маска зелёного окна
+const tmpCv=document.createElement('canvas'), tmpCtx=tmpCv.getContext('2d');
+
+// ---- загрузка превью кружки ----
+function loadMug(){
+  const want=MUG; mugImg=null;
+  const mi=new Image();
+  mi.onload=()=>{ if(MUG!==want) return; mugImg=mi; mug.width=mi.naturalWidth; mug.height=mi.naturalHeight; if(MUG.mask) buildGreenMask(mi); drawMug(); };
+  mi.onerror=()=>{ $('status').textContent='Не найдено фото кружки ('+want.src+')'; };
+  mi.src=want.src;
+}
+function buildGreenMask(img){
+  const W=img.naturalWidth, H=img.naturalHeight;
+  const c=document.createElement('canvas'); c.width=W; c.height=H;
+  const cx=c.getContext('2d'); cx.drawImage(img,0,0);
+  const d=cx.getImageData(0,0,W,H), p=d.data;
+  for(let i=0;i<p.length;i+=4){
+    const r=p[i], g=p[i+1], b=p[i+2];
+    const isGreen = g>90 && (g-r)>30 && (g-b)>40 && r<190;
+    p[i]=255; p[i+1]=255; p[i+2]=255; p[i+3]= isGreen?255:0;
+  }
+  const mc=document.createElement('canvas'); mc.width=W; mc.height=H; mc.getContext('2d').putImageData(d,0,0);
+  maskCv.width=W; maskCv.height=H;
+  maskCtx.clearRect(0,0,W,H); maskCtx.filter='blur(1.4px)'; maskCtx.drawImage(mc,0,0); maskCtx.filter='none';   // сгладить рваный край
+}
+loadMug();
+// переключение типа кружки
+document.querySelectorAll('#mugtypes button').forEach(btn=>{
+  btn.onclick=()=>{ const m=btn.dataset.m; if(MUGS[m]===MUG) return;
+    document.querySelectorAll('#mugtypes button').forEach(b=>b.classList.toggle('on', b===btn));
+    MUG=MUGS[m]; loadMug(); };
+});
+
+// ---- файл ----
+const fileInput=$('file');
+function openPicker(cam){ if(cam) fileInput.setAttribute('capture','environment'); else fileInput.removeAttribute('capture'); fileInput.value=''; fileInput.click(); }
+$('drop').onclick=()=>openPicker(false);
+$('btnGallery').onclick=()=>openPicker(false);
+$('btnCamera').onclick=()=>openPicker(true);
+$('again').onclick=()=>{ $('cardEdit').classList.add('hidden'); $('cardUpload').classList.remove('hidden'); };
+fileInput.onchange=e=>{ const f=e.target.files[0]; if(f) loadPhoto(f); };
+
+async function loadPhoto(file){
+  const bmp=await createImageBitmap(file);
+  const s=Math.min(1, MAXDIM/Math.max(bmp.width,bmp.height));
+  bw=Math.round(bmp.width*s); bh=Math.round(bmp.height*s);
+  base=document.createElement('canvas'); base.width=bw; base.height=bh; base.getContext('2d').drawImage(bmp,0,0,bw,bh);
+  $('cardUpload').classList.add('hidden'); $('cardEdit').classList.remove('hidden');
+  setupPA(); autoFit(); draw();
+  $('status').textContent='Готово. Подвигайте фото — кружка обновляется.';
+}
+
+function setupPA(){
+  const maxW=Math.min(560, paBox.parentElement.clientWidth);
+  dispScale=maxW/PA.w;
+  const dw=Math.round(PA.w*dispScale), dh=Math.round(PA.h*dispScale);
+  paBox.style.width=dw+'px'; paBox.style.height=dh+'px';
+  cv.width=PA.w; cv.height=PA.h; cv.style.width=dw+'px'; cv.style.height=dh+'px';
+  const z=$('zoom'); z.min=(coverScale()/baseScale()).toFixed(3); z.max=(coverScale()/baseScale()*4).toFixed(3);
+  // направляющие: безопасная зона + линия «не заходить под ручку»
+  guides.setAttribute('viewBox',`0 0 ${dw} ${dh}`); guides.setAttribute('width',dw); guides.setAttribute('height',dh);
+  const m=mm2px(6)*dispScale;
+  guides.innerHTML = `<rect x="${m}" y="${m}" width="${dw-2*m}" height="${dh-2*m}" fill="none" stroke="#FF2EB3" stroke-width="1.5" stroke-dasharray="5 5" opacity=".7"/>`
+    + `<line x1="${dw/2}" y1="0" x2="${dw/2}" y2="${dh}" stroke="#bbb" stroke-width="1" stroke-dasharray="3 6"/>`;
+}
+
+// ---- геометрия (без наклона: только сдвиг и масштаб) ----
+function baseScale(){ return PA.h/bh; }
+function coverScale(){ return Math.max(PA.w/bw, PA.h/bh); }
+function out2img(ox,oy){ return { ix: bw/2+(ox-view.cx)/view.scale, iy: bh/2+(oy-view.cy)/view.scale }; }
+function clampView(){
+  const minS=coverScale(); if(view.scale<minS) view.scale=minS;
+  const hw=PA.w/(2*view.scale), hh=PA.h/(2*view.scale);
+  const oc=out2img(PA.w/2,PA.h/2);
+  const px=hw>bw/2?bw/2:Math.min(Math.max(oc.ix,hw),bw-hw);
+  const py=hh>bh/2?bh/2:Math.min(Math.max(oc.iy,hh),bh-hh);
+  view.cx=PA.w/2-(px-bw/2)*view.scale; view.cy=PA.h/2-(py-bh/2)*view.scale;
+}
+function syncZoom(){ const z=$('zoom'); const v=view.scale/baseScale(); z.value=Math.max(+z.min,Math.min(+z.max,v)); }
+function autoFit(){ view.scale=coverScale(); view.cx=PA.w/2; view.cy=PA.h/2; clampView(); syncZoom(); }
+
+function draw(){
+  ctx.fillStyle='#fff'; ctx.fillRect(0,0,PA.w,PA.h);
+  if(base){ ctx.save(); ctx.translate(view.cx,view.cy); ctx.scale(view.scale,view.scale); ctx.drawImage(base,-bw/2,-bh/2); ctx.restore(); }
+  drawMug();
+}
+
+// ---- живое превью кружки: цилиндрическая обёртка дизайна ----
+function drawMug(){
+  if(!mugImg) return;
+  mctx.clearRect(0,0,mug.width,mug.height);
+  mctx.drawImage(mugImg,0,0);
+  if(!base) return;
+  const rx=MUG.region.x*mug.width, ry=MUG.region.y*mug.height, rw=MUG.region.w*mug.width, rh=MUG.region.h*mug.height;
+  const topB=(MUG.bowTop||0)*mug.height, botB=(MUG.bowBot||0)*mug.height;   // прогиб верхней/нижней кромки
+  // 1) рисуем развёртку в буфер: колонки сжимаются к бокам, верх и низ — дугой по кружке
+  const bwp=Math.max(2,Math.round(rw)), Hb=Math.max(2,Math.round(rh+botB+1));
+  designBuf.width=bwp; designBuf.height=Hb;
+  dctx.clearRect(0,0,bwp,Hb); dctx.fillStyle='#fff'; dctx.fillRect(0,0,bwp,Hb); dctx.imageSmoothingQuality='high';
+  const N=200;
+  const umap = t => { const arc=(Math.asin(2*t-1)/Math.PI)+0.5; return t+(arc-t)*MUG.curve; };  // сжатие к бокам
+  for(let i=0;i<N;i++){
+    const t=(i+0.5)/N, bow=4*t*(1-t);                  // 0 по краям, 1 в центре
+    const su0=umap(i/N)*PA.w, su1=umap((i+1)/N)*PA.w, sw=Math.max(1,su1-su0);
+    const dx=(i/N)*bwp, dw=bwp/N;
+    const topY=topB*bow, sh=Math.max(1, rh+(botB-topB)*bow);
+    dctx.drawImage(cv, su0, 0, sw, PA.h, dx, topY, dw+1, sh);
+  }
+  // 2) накладываем на кружку
+  if(MUG.mask){
+    // окно по зелёной маске: фото видно только внутри зелёной формы, декор шаблона остаётся
+    tmpCv.width=mug.width; tmpCv.height=mug.height;
+    tmpCtx.clearRect(0,0,mug.width,mug.height); tmpCtx.globalCompositeOperation='source-over'; tmpCtx.imageSmoothingQuality='high';
+    tmpCtx.drawImage(designBuf, rx, ry);
+    tmpCtx.globalCompositeOperation='destination-in'; tmpCtx.drawImage(maskCv, 0, 0);
+    tmpCtx.globalCompositeOperation='source-over';
+    mctx.drawImage(tmpCv, 0, 0);
+  } else {
+    // белая кружка: multiply, чтобы просвечивали блики/тени
+    mctx.save(); mctx.globalCompositeOperation='multiply'; mctx.imageSmoothingQuality='high';
+    mctx.drawImage(designBuf, rx, ry);
+    mctx.restore();
+  }
+}
+
+// ---- управление: пан / пинч+поворот ----
+let drag=null; const pointers=new Map(); let pinch=null;
+function outMid(a,b){ const r=paBox.getBoundingClientRect(); return { x:((a.x+b.x)/2-r.left)/dispScale, y:((a.y+b.y)/2-r.top)/dispScale }; }
+function pinchDist(){ const p=[...pointers.values()]; return Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y); }
+function pinchMid(){ const p=[...pointers.values()]; return outMid(p[0],p[1]); }
+paBox.addEventListener('pointerdown',e=>{
+  paBox.setPointerCapture(e.pointerId); pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pointers.size===2){ drag=null; const m=pinchMid(); pinch={ d0:pinchDist(), s0:view.scale, a:out2img(m.x,m.y) }; }
+  else if(pointers.size===1){ drag={x:e.clientX,y:e.clientY,cx:view.cx,cy:view.cy}; }
+});
+paBox.addEventListener('pointermove',e=>{
+  if(!pointers.has(e.pointerId)) return; pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pointers.size>=2 && pinch){
+    const m=pinchMid();
+    view.scale=Math.max(coverScale(), pinch.s0*pinchDist()/pinch.d0);
+    view.cx=m.x-(pinch.a.ix-bw/2)*view.scale; view.cy=m.y-(pinch.a.iy-bh/2)*view.scale;
+    clampView(); draw(); syncZoom();
+  } else if(drag){
+    const dx=(e.clientX-drag.x)/dispScale, dy=(e.clientY-drag.y)/dispScale;
+    view.cx=drag.cx+dx; view.cy=drag.cy+dy; clampView(); draw();
+  }
+});
+function endPtr(e){ pointers.delete(e.pointerId); if(pointers.size<2) pinch=null; if(pointers.size===0) drag=null; }
+paBox.addEventListener('pointerup',endPtr); paBox.addEventListener('pointercancel',endPtr);
+
+$('zoom').oninput=e=>{
+  const anchor=out2img(PA.w/2,PA.h/2);
+  view.scale=Math.max(coverScale(), baseScale()*parseFloat(e.target.value));
+  view.cx=PA.w/2-(anchor.ix-bw/2)*view.scale; view.cy=PA.h/2-(anchor.iy-bh/2)*view.scale; clampView(); draw();
+};
+$('reset').onclick=()=>{ autoFit(); draw(); };
+
+// количество
+$('qminus').onclick=()=>{ qty=Math.max(1,qty-1); $('qval').textContent=qty; };
+$('qplus').onclick=()=>{ qty=qty+1; $('qval').textContent=qty; };
+
+// вывод печатного макета (плоская развёртка, 300 dpi)
+function printCanvas(){ const c=document.createElement('canvas'); c.width=PA.w; c.height=PA.h; const x=c.getContext('2d');
+  x.fillStyle='#fff'; x.fillRect(0,0,PA.w,PA.h);
+  x.save(); x.translate(view.cx,view.cy); x.scale(view.scale,view.scale); x.drawImage(base,-bw/2,-bh/2); x.restore(); return c; }
+$('dl').onclick=()=>{ printCanvas().toBlob(b=>{ const u=URL.createObjectURL(b); const a=document.createElement('a'); a.href=u; a.download='kruzhka-maket.png'; a.click(); setTimeout(()=>URL.revokeObjectURL(u),2000); },'image/png'); };
+
+// оформление заказа — заглушка MVP (дальше подключим оплату Prodamus + бот)
+$('order').onclick=()=>{ const n=$('orderNote'); n.hidden=false; n.textContent='Макет готов (кружек: '+qty+'). Оформление с оплатой подключим к Prodamus и Telegram-боту — как в полароидах.'; printCanvas().toBlob(b=>{ const u=URL.createObjectURL(b); const a=document.createElement('a'); a.href=u; a.download='kruzhka-maket.png'; a.click(); setTimeout(()=>URL.revokeObjectURL(u),2000); },'image/png'); };
+
+// drag&drop
+const drop=$('drop');
+['dragover','dragenter'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.style.background='#f0ffe0';}));
+['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.style.background='#fafafa';}));
+drop.addEventListener('drop',e=>{ const f=e.dataTransfer.files[0]; if(f) loadPhoto(f); });
+</script>
+</body>
+</html>
