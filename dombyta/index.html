@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Дом быта — шпаргалка мастера</title>
+<style>
+  :root{
+    --bg:#f4f1ea; --card:#fffdf8; --ink:#2b2621; --muted:#8a8073;
+    --line:#e4ddd0; --accent:#b5502b; --accent-soft:#f3e2d9;
+    --green:#3f7d53; --green-soft:#e6f0e8; --blue:#2f6ab0; --blue-soft:#e4eef7;
+    --shadow:0 1px 3px rgba(60,45,30,.08);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{overflow-x:hidden;overscroll-behavior-x:none}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.45;font-size:16px;overflow-x:hidden;width:100%;max-width:100%;
+    overscroll-behavior-x:none;touch-action:pan-y;position:relative}
+  .pills{touch-action:pan-x}
+  .tier-name{min-width:0;overflow-wrap:anywhere}
+  .lightbox{touch-action:none}
+  header{position:sticky;top:0;z-index:20;background:var(--bg);
+    padding:14px 16px 10px;border-bottom:1px solid var(--line)}
+  h1{margin:0 0 2px;font-size:19px;letter-spacing:-.01em}
+  .sub{font-size:12.5px;color:var(--muted);margin:0 0 10px}
+  .seg{display:flex;gap:3px;background:#eae4d8;border-radius:11px;padding:3px;margin:0 0 10px}
+  .seg button{flex:1;min-width:0;padding:9px 2px;border:none;border-radius:8px;background:transparent;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    font-size:12.5px;font-weight:600;color:var(--muted);cursor:pointer}
+  .seg button.on{background:var(--accent);color:#fff}
+  .locbar{display:none;gap:6px;margin:0 0 10px}
+  .locb{flex:1;padding:8px;border:1px solid var(--line);border-radius:9px;background:var(--card);
+    font-size:13.5px;font-weight:600;color:var(--muted);cursor:pointer}
+  .locb.on{background:var(--blue);border-color:var(--blue);color:#fff}
+  .search{width:100%;padding:11px 14px;font-size:16px;border:1px solid var(--line);
+    border-radius:12px;background:var(--card);color:var(--ink);outline:none}
+  .search:focus{border-color:var(--accent)}
+  .pills{display:flex;gap:7px;overflow-x:auto;padding:10px 0 2px;margin:0 -16px;
+    padding-left:16px;padding-right:16px;scrollbar-width:none}
+  .pills::-webkit-scrollbar{display:none}
+  .pill{flex:0 0 auto;padding:7px 13px;border-radius:20px;border:1px solid var(--line);
+    background:var(--card);font-size:13.5px;color:var(--muted);cursor:pointer;white-space:nowrap}
+  .pill.active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+  main{padding:14px 16px 60px;max-width:760px;margin:0 auto}
+  .cat-title{font-size:15px;font-weight:700;margin:22px 2px 10px;display:flex;
+    align-items:center;gap:8px;color:var(--accent)}
+  .cat-title .em{font-size:19px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:13px 14px;margin-bottom:10px;box-shadow:var(--shadow)}
+  .card h3{margin:0 0 4px;font-size:15.5px}
+  .note{font-size:13px;color:var(--muted);margin:0 0 11px}
+  .note b{color:var(--ink);font-weight:600}
+  .nx{margin:0 0 9px}
+  .nx summary{list-style:none;cursor:pointer;font-size:12.5px;color:var(--accent);
+    display:inline-flex;align-items:center;gap:5px;padding:4px 0;user-select:none;font-weight:600}
+  .nx summary::-webkit-details-marker{display:none}
+  .nx summary::before{content:"›";display:inline-block;transition:transform .15s;font-size:16px;line-height:1}
+  .nx[open] summary::before{transform:rotate(90deg)}
+  .nx .note{margin:6px 0 2px}
+  .note a{color:var(--accent);font-weight:600;text-decoration:none;border-bottom:1px solid #e3b8a8}
+  .tier{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px dashed var(--line)}
+  .tier:first-of-type{border-top:none}
+  .tier-name{flex:1;font-size:13.5px}
+  .market{font-size:12px;color:var(--green);background:var(--green-soft);
+    padding:3px 8px;border-radius:7px;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .price-use{font-size:13px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .myprice{width:92px;padding:8px 9px;font-size:15px;border:1px solid var(--line);
+    border-radius:9px;background:#fff;text-align:right;outline:none;
+    font-variant-numeric:tabular-nums}
+  .myprice:focus{border-color:var(--accent);background:var(--accent-soft)}
+  .myprice::placeholder{color:#c3bbae;font-size:13px}
+  .rub{font-size:12px;color:var(--muted);width:14px}
+  .addbtn{width:38px;height:38px;border:none;border-radius:10px;background:var(--accent);
+    color:#fff;font-size:22px;line-height:1;cursor:pointer;flex:0 0 auto}
+  .addbtn:active{background:#9a4323}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);margin:4px 2px 0}
+  .legend span{display:inline-flex;align-items:center;gap:5px}
+  .dot{width:9px;height:9px;border-radius:3px;display:inline-block}
+  .bar{display:flex;gap:8px;margin-top:10px}
+  .btn{flex:1;padding:9px;border-radius:10px;border:1px solid var(--line);
+    background:var(--card);font-size:13px;color:var(--ink);cursor:pointer}
+  .btn:active{background:var(--accent-soft)}
+  .empty{text-align:center;color:var(--muted);padding:40px 10px;font-size:14px}
+  .tip{background:var(--accent-soft);border:1px solid #e9cdbf;border-radius:12px;
+    padding:11px 13px;font-size:12.5px;color:#7a3a22;margin:14px 0 4px}
+  .tip b{color:var(--accent)}
+  .shiftlog{margin-top:20px;background:var(--card);border:1px solid var(--line);
+    border-radius:14px;padding:14px;box-shadow:var(--shadow)}
+  .shiftlog h3{margin:0 0 10px;font-size:16px;display:flex;justify-content:space-between;align-items:baseline}
+  .shiftlog h3 small{font-size:12px;color:var(--muted);font-weight:400}
+  .loc-head{font-size:14px;font-weight:700;color:var(--blue);margin:14px 0 2px}
+  .logrow{display:flex;align-items:flex-start;gap:11px;padding:11px 0;border-top:1px dashed var(--line)}
+  .ebody{flex:1;min-width:0}
+  .etop{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+  .ename{font-size:14px;font-weight:600;line-height:1.25}
+  .etier{font-size:12.5px;color:var(--muted);margin-top:1px}
+  .lp{font-size:14px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .eactions{display:flex;align-items:center;gap:8px;justify-content:flex-end;margin-top:8px;flex-wrap:wrap}
+  .paytg{border:none;border-radius:7px;padding:5px 8px;font-size:11.5px;font-weight:600;cursor:pointer;white-space:nowrap}
+  .del{border:none;background:none;color:#c0392b;font-size:20px;line-height:1;cursor:pointer;padding:0 2px}
+  .edit{border:none;background:none;color:var(--accent);font-size:15px;line-height:1;cursor:pointer;padding:0 2px}
+  .totals{margin-top:12px;border-top:2px solid var(--line);padding-top:10px;font-size:13.5px}
+  .totrow{display:flex;justify-content:space-between;padding:3px 0}
+  .totrow.big{font-size:17px;font-weight:800;margin-top:4px}
+  .totrow .g{color:var(--green)} .totrow .b{color:var(--blue)} .totrow .r{color:var(--accent)}
+  .subtot{margin-top:8px;border-top:1px dashed var(--line);padding-top:7px;font-size:13px}
+  .toast{position:fixed;left:16px;right:auto;bottom:26px;transform:translateY(20px);
+    background:var(--green);color:#fff;padding:11px 16px;border-radius:12px;font-size:13.5px;
+    font-weight:600;box-shadow:0 4px 16px rgba(0,0,0,.22);opacity:0;transition:.2s;
+    pointer-events:none;z-index:50;white-space:nowrap;max-width:60%;overflow:hidden;text-overflow:ellipsis}
+  .toast.show{opacity:1;transform:translateY(0)}
+  .fab{position:fixed;right:16px;bottom:20px;z-index:40;display:none;align-items:center;gap:7px;
+    background:var(--accent);color:#fff;border:none;border-radius:26px;padding:12px 18px;
+    font-size:14px;font-weight:700;box-shadow:0 5px 16px rgba(60,45,30,.3);cursor:pointer;
+    font-variant-numeric:tabular-nums}
+  .fab:active{background:#9a4323}
+  body.shift .fab{display:inline-flex}
+  .calhead{display:flex;align-items:center;justify-content:space-between;margin:6px 0 12px}
+  .caltitle{text-align:center;font-size:17px;font-weight:700}
+  .caltitle small{display:block;font-size:12px;font-weight:400;color:var(--muted)}
+  .navb{width:40px;height:40px;border:1px solid var(--line);background:var(--card);
+    border-radius:10px;font-size:22px;cursor:pointer;color:var(--ink)}
+  .wdays{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:4px}
+  .wdays span{text-align:center;font-size:11px;color:var(--muted)}
+  .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+  .dcell{min-height:52px;border-radius:9px;padding:5px 2px;text-align:center;cursor:pointer;
+    border:1px solid transparent}
+  .dcell:active{background:var(--accent-soft)}
+  .dcell.empty{visibility:hidden}
+  .dcell.sel{background:var(--accent-soft);border-color:var(--accent)}
+  .dcell.today{border-color:var(--blue)}
+  .dcell.today .dnum{color:var(--blue)}
+  .dnum{font-size:14px;font-weight:600}
+  .dnum.sun{color:var(--accent)}
+  .dsum{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;margin-top:3px;min-height:13px}
+  .dsum.has{color:var(--green);font-weight:700}
+  .histtog{display:flex;gap:6px;margin-bottom:12px}
+  .htog{flex:1;padding:9px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--muted);font-size:14px;font-weight:600;cursor:pointer;font-family:inherit}
+  .htog.on{background:var(--accent-soft);color:var(--accent);border-color:var(--accent-soft)}
+  .dsched{display:flex;flex-wrap:wrap;gap:2px;justify-content:center;margin-top:4px;min-height:15px}
+  .schoff{font-size:10px;color:var(--muted);margin-top:4px}
+  .schrow{display:flex;flex-wrap:wrap;gap:7px}
+  .schchip{display:inline-flex;align-items:center;gap:6px;padding:5px 12px 5px 5px;border:1px solid var(--line);border-radius:22px;background:var(--card);color:var(--ink);font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
+  .emeta{font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.35}
+  .emeta a{color:var(--blue);text-decoration:none;white-space:nowrap}
+  .ephoto{width:56px;height:56px;object-fit:cover;border-radius:10px;flex:0 0 auto;cursor:pointer;border:1px solid var(--line)}
+  .ocard{border:1px solid var(--line);border-radius:12px;background:var(--card);margin:8px 0;overflow:hidden;touch-action:pan-y}
+  .ocard-h{display:flex;align-items:center;gap:9px;padding:12px 11px;cursor:pointer;user-select:none;touch-action:none}
+  .oc-arrow{color:var(--muted);font-size:17px;transition:transform .18s;flex:0 0 auto}
+  .ocard.collapsed .oc-arrow{transform:rotate(-90deg)}
+  .oc-sum{flex:1;min-width:0}
+  .oc-top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+  .oc-name{font-weight:600;font-size:14px}
+  .oc-sub{font-size:12px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ocard-b{padding:0 12px 11px}
+  .ocard.collapsed .ocard-b{display:none}
+  .oc-name{overflow-wrap:anywhere}
+  .emeta{overflow-wrap:anywhere}
+  .catnote{background:#eef6ee;border:1px solid #cfe3cf;color:#2f6b3a;border-radius:10px;padding:9px 12px;margin:0 0 10px;font-size:13.5px;font-weight:600}
+  .subhead{font-size:13px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.5px;margin:16px 2px 8px;padding-bottom:5px;border-bottom:2px solid var(--accent-soft)}
+  .reftbl{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}
+  .reftbl th,.reftbl td{border:1px solid var(--line);padding:5px 7px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+  .reftbl th{background:var(--accent-soft);font-weight:700}
+  .ephotos{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+  .evid{position:relative;width:56px;height:56px;border-radius:10px;overflow:hidden;border:1px solid var(--line);cursor:pointer;flex:0 0 auto;background:#000}
+  .evid video{width:100%;height:100%;object-fit:cover;pointer-events:none}
+  .evid-play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;text-shadow:0 1px 4px rgba(0,0,0,.7);pointer-events:none}
+  .previews{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 9px}
+  .pvwrap{position:relative}
+  .pv{width:70px;height:70px;object-fit:cover;border-radius:10px;border:1px solid var(--line);display:block}
+  .pv-x{position:absolute;top:-7px;right:-7px;width:22px;height:22px;border-radius:50%;border:2px solid var(--card);
+    background:#c0392b;color:#fff;font-size:11px;line-height:1;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center}
+  .lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:64px;border:none;
+    background:rgba(255,255,255,.14);color:#fff;font-size:30px;line-height:1;border-radius:10px;cursor:pointer;z-index:51}
+  .lb-prev{left:10px} .lb-next{right:10px}
+  .lb-count{position:absolute;bottom:22px;left:0;right:0;text-align:center;color:#fff;font-size:14px;
+    font-weight:600;text-shadow:0 1px 3px rgba(0,0,0,.6);z-index:51;pointer-events:none}
+  .modal{position:fixed;inset:0;background:rgba(0,0,0,.4);display:none;z-index:60;align-items:flex-end;justify-content:center}
+  .modal.open{display:flex}
+  .sheet{background:var(--card);width:100%;max-width:520px;border-radius:16px 16px 0 0;padding:16px 16px 22px;max-height:92vh;overflow:auto}
+  .sheet-h{font-size:15px;font-weight:700;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between}
+  .sheet-h .x{border:none;background:none;font-size:24px;line-height:1;color:var(--muted);cursor:pointer;padding:0 2px}
+  .masterbar{display:none;align-items:center;gap:8px;margin:0 0 12px;flex-wrap:wrap}
+  .mbadge{display:flex;align-items:center;gap:7px;padding:5px 11px 5px 5px;border:1px solid var(--line);border-radius:22px;
+    background:var(--card);color:var(--ink);font-size:13.5px;font-weight:600;cursor:pointer}
+  .mfilt{margin-left:auto;padding:6px 13px;border:1px solid var(--line);border-radius:22px;background:var(--card);
+    color:var(--muted);font-size:12.5px;font-weight:600;cursor:pointer}
+  .mfilt.on{background:var(--accent-soft);color:var(--accent);border-color:var(--accent-soft)}
+  .mpick-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .mpick-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;
+    background:var(--card);color:var(--ink);font-size:14px;font-weight:600;cursor:pointer;text-align:left}
+  .mpick-item.on{border-color:var(--accent);background:var(--accent-soft)}
+  .mstat{display:flex;align-items:center;gap:8px;margin-top:4px}
+  .fld{width:100%;padding:11px 13px;font-size:16px;border:1px solid var(--line);border-radius:10px;
+    margin-bottom:9px;background:#fff;color:var(--ink);outline:none;font-family:inherit}
+  .fld:focus{border-color:var(--accent)}
+  .phone-wrap{position:relative;margin-bottom:9px}
+  .phone-wrap .fld{margin-bottom:0;padding-right:42px}
+  .phone-clear{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:30px;height:30px;
+    border:none;border-radius:8px;background:#ece7dd;color:#8a8073;font-size:14px;cursor:pointer}
+  .phone-clear:active{background:#ddd5c8}
+  textarea.fld{resize:vertical}
+  .duechips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:9px}
+  .duec{padding:7px 11px;border:1px solid var(--line);border-radius:18px;background:var(--card);font-size:13px;color:var(--ink);cursor:pointer}
+  .duec:active{background:var(--accent-soft)}
+  .duec.on{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:600}
+  .photo-btn{display:inline-block;padding:10px 14px;border:1px dashed var(--accent);border-radius:10px;
+    color:var(--accent);font-size:13.5px;font-weight:600;cursor:pointer;margin-bottom:9px}
+  .preview{display:block;width:100%;max-height:220px;object-fit:contain;border-radius:10px;margin-bottom:9px;background:#f0ece3}
+  .sheet-bar{display:flex;gap:8px;margin-top:4px}
+  .btn.primary{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:700}
+  .lightbox{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;z-index:70;
+    align-items:center;justify-content:center;padding:10px}
+  .lightbox.open{display:flex}
+  .lightbox img{max-width:100%;max-height:100%;border-radius:8px;transition:transform .15s,opacity .15s}
+  .lb-close{position:absolute;top:14px;right:16px;width:42px;height:42px;border:none;border-radius:50%;
+    background:rgba(255,255,255,.16);color:#fff;font-size:26px;line-height:1;cursor:pointer;z-index:2}
+  .lb-close:active{background:rgba(255,255,255,.3)}
+  .admcat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px;box-shadow:var(--shadow)}
+  .admcat-h{display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:700;margin-bottom:4px}
+  .admcat-h button{border:none;background:none;font-size:16px;cursor:pointer;padding:2px 5px}
+  .admsvc{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:7px 0;border-top:1px dashed var(--line)}
+  .asname{flex:1;font-size:13.5px;line-height:1.3}
+  .asname small{color:var(--muted);font-size:11.5px}
+  .admsvc button{border:none;background:none;font-size:15px;cursor:pointer;padding:2px 5px}
+  .admadd{margin-top:8px}
+  .gate{position:fixed;inset:0;background:var(--bg);z-index:100;display:flex;align-items:center;justify-content:center;padding:20px}
+  .gate.off{display:none}
+  .gatebox{width:100%;max-width:300px;text-align:center}
+  .gate-h{font-size:18px;font-weight:700;margin-bottom:14px}
+  @media print{
+    header,.footbar,.bar{display:none}
+    .card{break-inside:avoid;box-shadow:none}
+    .shiftlog{border:none;box-shadow:none;padding:0}
+    body.shift .cat-title,body.shift main>.card{display:none}
+    body.hist .calhead,body.hist .wdays,body.hist .cal{display:none}
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>🧰 Дом быта — шпаргалка</h1>
+  <p class="sub">Ремонт обуви · чемоданы · часы · ключи · копи-центр</p>
+  <div class="seg">
+    <button id="m-shift" class="on" onclick="setMode('shift')">Смена</button>
+    <button id="m-orders" onclick="setMode('orders')">Заказы</button>
+    <button id="m-history" onclick="setMode('history')">История</button>
+    <button id="m-price" onclick="setMode('price')">Прайс</button>
+    <button id="m-supplies" onclick="setMode('supplies')">Закуп</button>
+    <button id="m-admin" onclick="setMode('admin')" style="flex:0 0 auto;min-width:40px">⚙️</button>
+  </div>
+  <div class="locbar" id="locbar"></div>
+  <div class="masterbar" id="masterbar"></div>
+  <input class="search" id="search" placeholder="Поиск услуги…" autocomplete="off">
+  <div class="pills" id="pills"></div>
+  <div class="legend" id="legend">
+    <span><i class="dot" style="background:var(--green)"></i>средняя рыночная цена</span>
+    <span><i class="dot" style="background:var(--accent)"></i>моя цена (впишу сам)</span>
+  </div>
+</header>
+<main id="main"></main>
+<div class="toast" id="toast"></div>
+<button class="fab" id="fab" onclick="scrollLog()"></button>
+<div class="modal" id="modal">
+  <div class="sheet">
+    <div class="sheet-h" id="m-title"></div>
+    <input id="o-price" class="fld" type="number" inputmode="numeric" placeholder="Цена, ₽">
+    <input id="m-name" class="fld" placeholder="Имя клиента (необязательно)">
+    <div class="phone-wrap">
+      <input id="m-phone" class="fld" type="tel" inputmode="tel" placeholder="Телефон (необязательно)">
+      <button type="button" class="phone-clear" onclick="clearPhone()">✕</button>
+    </div>
+    <textarea id="m-comment" class="fld" rows="2" placeholder="Комментарий (необязательно)"></textarea>
+    <label style="font-size:12px;color:var(--muted);display:block;margin:2px 2px 4px">Срок сдачи (необязательно)</label>
+    <div class="duechips">
+      <button type="button" class="duec" data-days="0" onclick="setDue(0)">Сегодня</button>
+      <button type="button" class="duec" data-days="1" onclick="setDue(1)">Завтра</button>
+      <button type="button" class="duec" data-days="2" onclick="setDue(2)">+2 дня</button>
+      <button type="button" class="duec" data-days="3" onclick="setDue(3)">+3 дня</button>
+      <button type="button" class="duec" data-days="7" onclick="setDue(7)">Неделя</button>
+      <button type="button" class="duec" onclick="clearDue()">Убрать</button>
+    </div>
+    <input id="m-due" class="fld" type="date">
+    <label style="font-size:12px;color:var(--muted);display:block;margin:2px 2px 4px">🛡 Дата выдачи (гарантия 1 мес)</label>
+    <div class="duechips">
+      <button type="button" class="duec" onclick="setIssued()">Выдано сегодня</button>
+      <button type="button" class="duec" onclick="clearIssued()">Убрать</button>
+    </div>
+    <input id="m-issued" class="fld" type="date">
+    <label id="m-master-lbl" style="font-size:12px;color:var(--muted);display:none;margin:2px 2px 4px">Мастер (кто сделал)</label>
+    <div id="m-master" class="duechips" style="display:none;margin-bottom:10px"></div>
+    <label class="photo-btn">📎 Прикрепить фото/видео<input id="m-media" type="file" accept="image/*,video/*" multiple style="display:none"></label>
+    <div id="m-mediaprev" class="previews"></div>
+    <div class="sheet-bar">
+      <button class="btn" onclick="closeModal()">Отмена</button>
+      <button class="btn primary" onclick="confirmAdd()">Добавить</button>
+    </div>
+  </div>
+</div>
+<div class="lightbox" id="vbox" onclick="closeVbox()">
+  <button class="lb-close" onclick="event.stopPropagation();closeVbox()">×</button>
+  <video id="vbox-v" controls playsinline onclick="event.stopPropagation()" style="max-width:100%;max-height:86vh;border-radius:12px;background:#000"></video>
+</div>
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lb-close" onclick="event.stopPropagation();closeLightbox()">×</button>
+  <button class="lb-nav lb-prev" id="lb-prev" onclick="event.stopPropagation();lbNav(-1)">‹</button>
+  <button class="lb-nav lb-next" id="lb-next" onclick="event.stopPropagation();lbNav(1)">›</button>
+  <div class="lb-count" id="lb-count"></div>
+  <img id="lb-img" alt="" onclick="event.stopPropagation()">
+</div>
+<div class="modal" id="mpicker" onclick="if(event.target===this)closeMasterPicker()">
+  <div class="sheet">
+    <div class="sheet-h"><b>Кто работает?</b><button class="x" onclick="closeMasterPicker()">×</button></div>
+    <div id="mpicker-list" class="mpick-grid"></div>
+  </div>
+</div>
+<div class='modal' id='emodal'>
+  <div class='sheet'>
+    <div class='sheet-h' id='e-title'></div>
+    <input id='e-name' class='fld' placeholder='Название услуги'>
+    <textarea id='e-note' class='fld' rows='3' placeholder='Нюансы (необязательно)'></textarea>
+    <textarea id='e-tiers' class='fld' rows='4' placeholder='Цены по строке:  Пара=3000'></textarea>
+    <div class='sheet-bar'><button class='btn' onclick='closeEdit()'>Отмена</button><button class='btn primary' onclick='saveService()'>Сохранить</button></div>
+  </div>
+</div>
+<div class="gate" id="gate">
+  <div class="gatebox">
+    <div class="gate-h">🔒 Вход</div>
+    <input id="gate-pass" class="fld" type="password" inputmode="numeric" placeholder="Пароль" autocomplete="off" autofocus style="text-align:center;letter-spacing:4px">
+    <div id="gate-err" style="color:#c0392b;font-size:13px;min-height:17px;margin-bottom:6px"></div>
+    <button class="btn primary" style="width:100%" onclick="checkGate()">Войти</button>
+  </div>
+</div>
+<script>
+const DATA = [
+ {cat:"Обувь", em:"👞", note:"🛡 Гарантия на ремонт обуви — 1 месяц по квитанции.<br>💎 Очень дорогая обувь: стоимость работ — <b>30% от цены обуви</b>.<br><span style='font-size:12px'>Напр.: Louboutin, Jimmy Choo, Gucci, Prada, Louis Vuitton, Dior, Chanel, Hermès, Valentino, Saint Laurent, Balenciaga, Bottega Veneta, Manolo Blahnik, Golden Goose, Tod’s, Santoni.</span>", items:[
+   {name:"Замена липучек (велкро) на обуви", note:"Протёрлась/не держит липучка на кроссовках, детской обуви, босоножках. Велкро = пара лент: <b>крючок</b> (жёсткая) + <b>петля</b> (мягкий ворс). Меняют изношенную или обе.<br><br><b>Как менять:</b><br>1. Определи, какая сторона сдохла (обычно ворсовая «залысела»). Подбери ленту <b>той же ширины и цвета</b>.<br>2. <b>Отпори старую</b> вспарывателем/ножом, не повредив основу. Запомни/сфоткай место и направление нахлёста.<br>3. Отрежь новую по длине старой, <b>оплавь концы зажигалкой</b>, чтобы не осыпались.<br>4. <b>Пришей на машинке</b> по старым дырочкам: прямая строчка по периметру + закрепки по углам. Толстую кожу — рукавная машина/шило.<br>5. Проверь: держит, застёгивается ровно, не цепляет ногу.<br><br><i>Самоклейку на обувь не ставь — отвалится. Только пришивать (можно посадить на клей + прошить).</i>", tiers:[["Пара",1500,2000]]},
+   {name:"Замена молнии на обуви", note:"Цена растёт с высотой голенища. Вшивная или накладная, нужна ли перетяжка подклада.<br><br><b>Как делать:</b><br>1. <b>Подбор.</b> Замерь старую молнию от стопора до стопора, определи тип (витая/тракторная) и номер (обувные обычно №5–8), цвет. Бегунок — <b>с автостопом</b> (не расстёгивается). Новую бери в длину или длиннее (укоротишь).<br>2. <b>Срежь старую.</b> Разрежь/распори строчку <b>по ниткам</b> (сам материал не режь). Остатки ниток вычисти <b>специальным ластиком</b> (каучуковый/креповый) — он выкатывает обрезки из проколов. <b>Сфоткай, как было пришито</b> (отступ, нахлёст) — повторишь.<br>3. <b>Проклей и зафиксируй.</b> Промажь кисточкой <b>контактным клеем</b> (жёлтый — Наирит) нишу с двух сторон и ленту молнии, дай подсохнуть до отлипа и приложи. Затем намётка или скотч; выставь ровно, низ ввровень, зубцы по линии.<br>4. <b>Прошей.</b> На рукавной машине (для сапог), по старым следам строчки, в 2 прохода. Игла №100–120, армированная нить в цвет. Вверху и внизу — закрепки.<br>5. <b>Финиш.</b> Лишнее сверху обрежь. <b>На обуви верхний металлический стопор не ставь</b> — под нагрузкой при надевании он срывается. Вместо него сделай <b>нитяную закрепку</b> (несколько тугих витков через зубья) и/или подверни и <b>вшей конец ленты в верхний шов / подклад голенища</b>. Подшей подклад, смажь молнию парафином, проверь ход.<br><br><b>3 вида молний:</b><br>• <b>Спиральная (витая)</b> — зубья из скрученной нейлоновой нити, гибкая, лёгкая. Самая ходовая: куртки, обувь, сумки.<br>• <b>Тракторная (пластик, Vislon)</b> — крупные литые пластиковые зубья, прочная. Куртки, рюкзаки, спортивная обувь.<br>• <b>Металлическая</b> — зубья из металла (латунь/никель/антик), самая прочная. Джинсы, кожа, классика.<br>Меняй на <b>такой же тип и номер</b> — иначе бегунок не сядет.<br><br><b>Бегунки и ограничители:</b><br>• На бегунке выбит <b>номер</b> (3/5/8/10) — бери тот же и строго под свой тип (спиральный бегунок не сядет на трактор/металл).<br>• <b>Стопоры тоже разные:</b> для <b>спирали и металла</b> — металлические обжимные (клещами); для <b>трактора</b> — пластиковые (вплавляются или фиксируются прошивкой).<br>• Верхний стопор держит бегунок сверху, нижний — снизу. На куртке вместо нижнего — <b>штифт + гнездо</b> (тоже свои под тип и номер).<br>Правило: снял родную фурнитуру — поставь такую же.", tiers:[["Ботинок (короткий)",1200,2000],["Сапог (высокий)",2500,3000]]},
+   {name:"Ремонт / обтяжка каблука", note:"Перетяжка кожей/замшей или замена набора каблука. Спроси цвет материала.", tiers:[["Обтяжка",1500],["Замена каблука",2000]]},
+   {name:"Растяжка обуви", note:"Аккуратно увеличиваем объём обуви в проблемных зонах — для комфорта и правильной посадки, без вреда материалу. <b>Объём увеличиваем, длину — нет.</b><br><br><b>Какие зоны тянем:</b> подъём, пучковая часть (где широко у пальцев), область голенища (у сапог).<br><br><b>Как делаем:</b> на профессиональном оборудовании для растяжки (напр., Hardo) + спецсоставы, которые размягчают материал. В несколько подходов, бережно, с учётом типа кожи, конструкции обуви и зоны. При необходимости — <b>повторная растяжка без доплаты</b>.<br><br><b>Какие составы:</b><br>• <b>Растяжитель</b> (спрей/пена «для растяжки», спиртовая основа) — главное средство: наносишь внутрь и на зону, кожа мягчает — сразу тянешь на колодке. Марки: Salton, Tarrago, Saphir, Collonil, Silver, Salamander.<br>• <b>Смягчители/бальзамы</b> для подготовки кожи: норковый жир, ланолин, глицерин — для сухой/грубой кожи, чтобы тянулась и не трескалась.<br>• <b>Замша/нубук</b> — только спец-пена для замши, не жировые кремы (забьют ворс).<br><br><b>Когда уместна:</b> давит в подъёме или пучковой части; лёгкий дискомфорт в голенище; новую обувь нужно «разносить»/адаптировать под стопу; поджимает из-за особенностей стопы (косточка и т.п.).<br><br><b>Что тянется и насколько:</b><br>• <b>Натуральная кожа</b> — хорошо. Ширина/полнота <b>+0,5 размера</b> надёжно, до <b>+1</b>. Точечно под косточку/мизинец — локально.<br>• <b>Замша / нубук</b> — тянется, но осторожно (может замяться/залосниться), меньше кожи.<br>• <b>Текстиль / сетка (тканевые кроссовки)</b> — по сути <b>не тянутся</b>: ткань пружинит обратно, сетка рвётся. Только естественная разноска (толстый носок, лёгкое увлажнение, походить). Клиенту честно: растяжкой не увеличить.<br><br><b>Что НЕ тянется (предупреди/откажись):</b><br>• <b>Кожзам (эко/ПУ)</b> — почти нет, может потрескаться/облезть.<br>• <b>Лак</b> — лак трескается.<br>• Резина/ЭВА, спортивная с сеткой.<br><br><b>В длину</b> — максимум чуть-чуть, на размер рассчитывать нельзя. Всегда предупреждай о риске (цвет, лак, тонкая кожа).<br><br><b>🛠 Аппарат (термо-растяжитель):</b> электрический станок с раздвижными лапами-колодками и нагревом.<br>• <b>Чёрная ручка</b> — терморегулятор (нагрев колодок, чтобы размягчить кожу), <b>синяя лампа</b> — питание/нагрев.<br>• <b>Крестовины-маховики</b> по бокам — раздвигают колодку в нужной зоне; <b>линейки-шкалы</b> показывают, насколько раздвинул.<br><br><b>Как пользоваться:</b><br>1. Обработай зону <b>спецсоставом</b> (размягчитель) внутри и снаружи.<br>2. Включи, выстави нагрев, дай прогреться (лампа). Вставь колодку в обувь до нужного места.<br>3. <b>Маховиком раздвигай постепенно</b>, по шкале — не рывком. Для косточки/мозоли ставь точечную насадку (шишечку) ровно на проблемную точку.<br>4. Оставь под распором <b>15–30 мин</b> (плотной коже — дольше), дай остыть под натягом — так форма закрепляется.<br>5. Примерь на клиенте. Мало — повтори ещё на шаг. <b>Не тяни за раз сильно</b> — кожа может треснуть или лопнуть шов.", tiers:[["В ширину (полноту)",1200,1800]]},
+   {name:"Замена стельки / подноска / задника", note:"Частые заказы. Задник бывает вклеенный и вшивной — вшивной дороже.", tiers:[["Стелька",700],["Задник / подносок",1300]]},
+   {name:"Прошив / подклей обуви", note:"Точечный локальный ремонт отдельных участков <b>без полного вмешательства</b> в конструкцию — сохраняем вид и функциональность. Цена от длины шва/объёма.<br><br><b>Когда подходит:</b><br>• прошить/подклеить профилактику;<br>• зафиксировать отходящую подошву;<br>• укрепить или вернуть на место фурнитуру;<br>• подклеить/закрепить стельку;<br>• восстановить небольшой участок надорванной кожи;<br>• устранить разошедшийся шов / рант.<br><br><b>Как делаем:</b> оцениваем повреждение и выбираем способ — <b>прошив, подклей или вместе</b>. Шьём на машинке или вручную шилом <b>по старым отверстиям</b> вощёной/капроновой нитью; клеим проф. составом, нить и клей — по прочности, назначению и цвету.<br><br><i>Услуга для мелких локальных повреждений. Если износ серьёзный или «ушла» вся конструкция — это уже полноценный ремонт/реставрация, а не подклей.</i>", tiers:[["Один (ботинок/сапог)",600,800],["Пара",1000]]},
+   {name:"Реставрация пяток", note:"Стёртый задник. <b>Внутри</b> — протёрся подклад у пятки: вклеивается заплатка из кожи/замши (частый заказ). <b>Снаружи</b> — облезлая/сбитая пятка: зачистка + закрас в цвет. Уточни, где именно и материал.", tiers:[["Внутри — 1 шт.",800,1500],["Внутри — пара",1500,3000],["Снаружи (закрас)",800]]},
+   {name:"Зашить внутренний шов на пятке (ботинки)", note:"Разошёлся шов подкладки/задника внутри пятки — натирает и расходится дальше. Зашиваем, пока не разорвало сильнее.<br>• Выверни/раскрой доступ к шву, подровняй края.<br>• Прошей прочной капроновой нитью (можно вручную крючком/иглой-шилом или на рукавной машинке), стежок к стежку по старым проколам.<br>• Концы закрепи и спрячь, проклей при необходимости, чтобы не натирало.<br><i>Если ткань задника истёрлась в труху — одной строчкой не спасти, нужна заплатка/замена подкладки (дороже).</i>", tiers:[["Ботинок",1500,1500]]},
+   {name:"Замена сетки в пятке / на заднике (кроссовки)", note:"Протёрлась текстильная сетка/подклад в пятке (на заднике). Вырезается старая, вшивается/вклеивается новая сетка в цвет. Уточни цвет и плотность.", tiers:[["1 шт.",900],["Пара",1600,4000]]},
+   {name:"Реставрация потёртостей (закрас)", note:"Убрать затёртости, царапины. Зачистка + крем-краска в цвет. <b>Гладкая кожа — легко, замша/нубук — сложнее.</b> Точный цвет не всегда совпадёт — предупреди.<br><br><b>⚠ Кожа или кожзам?</b><br>• <b>Натуральная кожа</b> — красится надёжно, краска въедается, потёртости и мыс реставрируются.<br>• <b>Кожзам (эко/ПУ/ПВХ)</b> — тонкая плёнка на ткани. Если верх <b>облез/отслоился</b> — нормально не закрасить: краска не держит, скоро облезет дальше. Максимум — замаскировать <b>мелкую</b> точку «жидкой кожей» (временно, косметически). Облез участок (мыс/задник) — не восстановить, предупреди клиента.<br>• <b>Как отличить на приёмке:</b> на срезе/потёртости у кожзама видно <b>тканевую основу</b> под плёнкой; кожа однородна, пахнет кожей, мягче тянется.", tiers:[["Локально (носок/пятка)",700,1000],["Полная покраска / снаружи (пара)",2000,3000]]},
+   {name:"👟 Шнуровка с петлями (гилли)", note:"Для кроссовок с <b>тканевыми петлями</b> вместо дырок (напр. New Balance RC56). Петля — это та же дырка, просто продеваешь шнурок в неё.<br><br>1. Возьми один шнурок, найди середину.<br>2. Если внизу есть <b>центральная петля</b> — пропусти через неё оба конца (якорь, держит низ по центру), концы равной длины. Если центральной нет — начни с двух нижних боковых, изнутри наружу.<br>3. Дальше <b>крест-накрест</b>: левый конец по диагонали в следующую петлю справа, правый — в следующую слева. Продеваешь через петлю, а не в дырку.<br>4. Под <b>центральной перемычкой</b> (с лого) шнурок проходит снизу — она прижимает язык, следи чтобы он не уезжал вбок.<br>5. Поднимайся парами до верха, завяжи. Для плотной пятки — <b>фиксация (lace lock)</b>: из предпоследней петли вертикально в верхнюю петлю своей стороны → петелька → концы продень в петельки напротив и затяни.<br><br><b>Совет:</b> петли тонкие — заправляй шнурок тонким пинцетом или крючком; делай симметрично на обе стороны.", tiers:[]},
+   {name:"Чистка / химчистка обуви (пара)", note:"Аква-чистка, выведение реагента, покраска в цвет. Зимой — спрос на соль/разводы.<br><br><b>Как делать:</b><br>1. <b>Сухая очистка</b> — щёткой убери грязь и пыль, вытащи шнурки и стельки (их чистят отдельно).<br>2. <b>Определи материал</b> (кожа/замша/нубук/текстиль) — от него зависит химия и жёсткость щётки.<br>3. <b>Соль и разводы</b> — протри слабым раствором уксуса (1:1 с водой) или спецсредством «антисоль», потом чистой влажной тряпкой.<br>4. <b>Мойка</b> — пенный очиститель + щётка по кругу, без обильной воды. <b>Замшу/нубук</b> — только резиновой/латунной щёткой и пеной, не мочить сильно.<br>5. <b>Сушка</b> — набей бумагой, суши при комнатной температуре. <b>Не на батарее/феном</b> — кожа дубеет и трескается.<br>6. <b>Финиш</b> — кожа: крем/воск в цвет, подкрас потёртостей; замша/нубук: поднять ворс щёткой + защитный спрей. Пропитка водоотталкивающим.<br>7. Вставь сухие стельки, зашнуруй.<br><br><i>Светлую и лаковую кожу три мягко, сильную химию и жёсткую щётку не применяй. Перед покраской — обезжирь.</i><br><br><b>🟤 Замша / нубук (пара) — отдельно:</b> воду и обычную химию <b>не льём</b>, чистим почти насухо.<br>1. <b>Высуши</b>, если мокрые (не на батарее — набей бумагой, суши при комнатной).<br>2. <b>Сухая чистка</b> — специальной <b>щёткой для замши</b> (латунь/нейлон + ластик-креп) подними ворс, убери пыль и грязь по направлению ворса.<br>3. <b>Пятна</b> — ластиком для замши или мелкой наждачкой-нулёвкой лёгкими движениями; засаленность — спецсредством для замши (пена/спрей), не мочить насквозь.<br>4. <b>Разводы от соли</b> — слабый раствор уксуса/спец. очиститель точечно, потом поднять ворс.<br>5. <b>Освежить цвет</b> — краска-аэрозоль для замши в тон, с расстояния, тонкими слоями.<br>6. <b>Подними ворс</b> щёткой/паром и обработай <b>водоотталкивающей пропиткой</b> для замши.<br><i>⚠ Замшу нельзя мочить, тереть жёстко мокрой, сушить у тепла и красить кремом для гладкой кожи — залижется и залоснится.</i>", tiers:[["Чистка",1500],["Химчистка / реставрация",3000],["Замша (пара)",3000,3000]]},
+   {head:"🔻 Подошва и набойки", tiers:[]},
+   {name:"Замена набоек (пара)", note:"Ставь импортные набойки (vibram, topy) — дешёвые быстро стираются и ведут каблук.<br><br><b>Как менять:</b><br>1. <b>Вынь старую.</b> Поддень клещами/острогубцами и вытащи. Шпилечная — на металлическом штифте, тянешь за набойку и выдёргиваешь штифт из трубки каблука. Широкая/набивная — выдери гвозди/скобы.<br>2. <b>Зачисти площадку</b> каблука — убери остатки, грязь, клей; выровняй, лишнее подрежь.<br>3. <b>Подбери набойку</b> по форме и толщине как у старой. Шпилька — пластиковая со штифтом; широкий каблук — полиуретановая пластина.<br>&nbsp;&nbsp;<b>Снять старую шпильку:</b> захвати металлический штифт <b>пассатижами (клещами)</b>, покачай из стороны в сторону — расшатай — и вытащи <b>строго вдоль оси</b> штифта, не вбок (иначе разобьёшь гнездо). Если штифт обломился вровень — поддень/захвати острыми кусачками-клещами или высверли/выбей остаток.<br>&nbsp;&nbsp;<b>Если ухватиться нечем</b> (штифт утоплен): <b>сними напильником чуть-чуть поверхности слева и справа от штифта</b> — оголи его, чтобы было за что ухватиться щипцами/бокорезами, и вытащи. <b>Не идёт</b> — зажми штифт в <b>настольные тиски</b> и тяни/раскачивай каблук (тиски держат штифт намертво). <b>Совсем никак</b> — <b>высверли</b>: сверло чуть тоньше штифта, строго по центру, остатки трубки убери (не разбей гнездо). <b>Утопи сверло в патрон шуруповёрта</b> так, чтобы наружу торчало лишь чуть больше нужной глубины — короткое сверло жёстче и не ломается. <b>Пластик плавится</b> — сверли на <b>низких оборотах</b> с паузами, почаще вынимай сверло (убрать стружку) и <b>окунай каблук в воду</b>, чтобы охладить. Если гнездо разбилось — вклей вставку-пробку на клей, рассверли новое отверстие под штифт, либо поставь штифт/шпильку большего диаметра.<br>&nbsp;&nbsp;<b>Как мерить шпильку (штангенциркулем, по старой набойке или по каблуку):</b><br>&nbsp;&nbsp;1. <b>Диаметр штифта</b> (главное) — металлический штырь. Бери такой же или +0,1 мм: тонкий болтается и вылетает, толстый не войдёт или распорет гнездо.<br>&nbsp;&nbsp;2. <b>Площадка (пятачок)</b> — диаметр нижней пластины, что касается земли. Должна совпадать с низом каблука: меньше — каблук скашивается, больше — свисает и цепляет.<br>&nbsp;&nbsp;3. <b>Длина штифта</b> — чтобы сел на всю глубину, но не проткнул насквозь. Длинный — лишнее откуси.<br>&nbsp;&nbsp;Если набойки нет — мерь <b>отверстие в каблуке</b> (под штифт) и <b>площадку каблука</b>, по ним подбирай.<br>&nbsp;&nbsp;Ходовые диаметры штифта: самые частые <b>2,5 и 3 мм</b> (тонкие и обычные шпильки), на массивных каблуках встречаются до ~3,6 мм. Держи набором по диаметрам.<br>&nbsp;&nbsp;<b>Подгонка штифта:</b> тонкий / <b>болтается</b> — расплющи молоточком (станет шире и сядет плотнее); <b>толще</b> чем надо — сточи напильником/на наждаке; <b>длинный</b> — откуси/отрежь лишнее (бокорезы, кусачки).<br>&nbsp;&nbsp;<b>Тонкий каблук:</b> не забивай молотком — может расколоть. Вдавливай штифт <b>с проворотом плоскогубцами</b> (зажал и вкручивающим движением) или в тисках/прессом, без удара. Слабо сидит — капля супер-клея в трубку.<br>4. <b>Поставь:</b> шпилечную — забей/запрессуй штифт в трубку каблука (при слабой посадке — каплю <b>супер-клея (цианоакрилат, гель)</b> в трубку; для прочности — эпоксидка/Poxipol); широкую — прибей гвоздиками по контуру (или на штифты).<br>5. <b>Обточи край</b> заподлицо с каблуком на наждаке/бормашине, чтобы не выступала.<br>6. Проверь: стоит ровно, не шатается, пара симметрична.<br><br><i>Частая ошибка — набойка меньше/больше площадки: каблук скашивается. Бери точно по размеру.</i><br><br><b>🔥 Приёмы (широкие / набивные набойки):</b><br>• <b>Нагрей набойку</b> (феном/на нагреве) — тёплая резина мягче: легче режется, аккуратнее садится и лучше клеится.<br>• <b>Приклей</b> (клей «Форте»), прижми.<br>• <b>Режь перпендикулярно каблуку</b> — нож под 90° к кромке, тогда край получается заподлицо, без «клюва» и ступенек.<br>• <b>Режь пока набойка тёплая</b> — идёт легче и нож дольше остаётся острым (холодная резина тупит и рвёт лезвие).<br>• <b>Деревянный каблук</b> — сначала пройдись <b>наиритом</b> (грунт-слой), дай подсохнуть, потом основной слой клея и прижми. Дерево пористое — без грунта клей впитается и набойка отвалится.<br><br><b>⚠ Меняем всегда парой, а не одну:</b><br>• <b>Высота.</b> Новая набойка толще стёртой — иначе каблуки станут разной высоты, перекос, сбивается походка, нагрузка на стопу и колени.<br>• <b>Материал и сцепление.</b> Новая резина другой жёсткости и держит иначе, старая — скользкая. При ходьбе чувствуется: одна цепляет, другая проскальзывает.<br>• <b>Износ.</b> Старая добьётся быстро — клиент вернётся; проще сразу обе.<br>• <b>Вид.</b> Разные набойки заметны.", tiers:[["Шпильки (женские)",900,1000],["Шпильки усиленные (увелич. площадка)",1500,1500],["Листовые (от)",1500,2000],["Формованные (от)",2500,2500]]},
+   {name:"Приклейка подошвы / мелкий ремонт", note:"<b>Каким клеить:</b><br>• <b>Десмокол</b> (полиуретановый) — основной клей для подошвы. Для прочности добавь отвердитель <b>Десмодур</b> (~5%).<br>• <b>Наирит</b> (хлоропреновый) — бюджетный контактный. Профи: Renia, Kenda.<br>• Капрон/«Момент» и супер-клей — только микро-ремонт, на сгибе ломаются.<br><br><b>Порядок:</b><br>1. Зачисти обе поверхности (фреза/шкурка) — убери старый клей, сделай шероховатость.<br>2. Обезжирь (ацетон/праймер).<br>3. Нанеси клей <b>тонко на обе стороны</b>, дай подсохнуть до отлипа (10–20 мин).<br>4. Реактивируй нагревом (фен/горелка) до липкости.<br>5. Соедини и <b>сильно прижми</b> (пресс/молоток), держи под нагрузкой. Полная прочность — через сутки.", tiers:[["Проклейка",600],["Мысок / мелкий ремонт",1000,1000]]},
+   {name:"Профилактика / накат (пара)", note:"<b>Что это:</b> наклейка тонкой резиновой/полиуретановой пластины (1–2 мм) на ходовую часть подошвы. Защищает родную подошву от истирания и добавляет сцепление.<br><br><b>Когда делать:</b><br>• <b>Новая обувь с кожаной подошвой</b> — кожа быстро протирается, накат продлевает ей жизнь.<br>• <b>Тонкая/мягкая подошва</b> — защита от сквозного износа.<br>• <b>Скользкая подошва</b> (кожа, гладкий ПУ) — резина даёт сцепление в дождь/зимой.<br>• <b>Дорогая обувь</b> — сохранить оригинальную подошву.<br>• Подошва <b>начала протираться</b> — накат останавливает дальнейший износ.<br><br><i>Нет смысла, если подошва уже сильно стёрта (сначала ремонт) или это спорт с готовым протектором.</i><br><br><b>Листовая профилактика:</b> режь и ставь так, чтобы <b>линии рисунка (протектора) шли перпендикулярно обуви</b> — поперёк стопы. Так лучше сцепление и меньше скольжение.", tiers:[["Листовая (от)",2500,2500],["Формованная (от)",3000,3000]]},
+   {name:"Замена подошвы (полная)", note:"Самая дорогая позиция. Зависит от материала (кожа/полиуретан) и бренда. Диагностика перед ценой.", tiers:[["Полная",5000,6000]]},
+ ]},
+ {cat:"Сумки и чемоданы", em:"🧳", items:[
+   {name:"Замена колеса чемодана", note:"Самый частый ремонт. Уточни: одинарное/сдвоенное колесо, на оси или в блоке. <b>Нужен размер/образец.</b>", tiers:[["1 колесо",2000],["Пара",3500]]},
+   {name:"Замена телескопической ручки (чемодан)", note:"Выдвижная ручка-трость. Уточни крепление (на заклёпках/винтах, встроенная или съёмная) и <b>нужен размер/образец</b> — ручки разной длины и ширины. Цена <b>от 2500 ₽</b> (минимум), зависит от модели и доступности детали.", tiers:[["Замена (от)",2500,2500]]},
+   {name:"Замена ручки / телескопа", note:"Боковая ручка или выдвижной телескоп. Телескоп сложнее — часто под заказ запчасти.", tiers:[["Боковая ручка",1500],["Телескоп",2800]]},
+   {name:"Замена молнии чемодана", note:"По периметру — трудоёмко. Смотри тип молнии (витая/тракторная) и длину.", tiers:[["Частично",2000],["Полностью",4000]]},
+   {name:"Замена замка / защёлки", note:"Кодовый или навесной. Уточни, помнит ли клиент код (сброс).", tiers:[["Защёлка / замок",1500]]},
+   {name:"Ремонт сумки (бегунок, ручка, фурнитура)", note:"Замена бегунка без вскрытия шва — быстро. Со вскрытием — дороже.", tiers:[["Бегунок",700],["Ручка / фурнитура",1500]]},
+   {name:"Установка заклёпки (хольнитен)", note:"Фиксация ручки, лямки, фурнитуры. <b>Подбери длину ножки под толщину материала</b> — короткая не сойдётся, длинная погнётся. Ставится прессом или молотком через установочный пуансон. Цена от кол-ва и металла (сталь/латунь).", tiers:[["1 шт.",200,500]]},
+ ]},
+ {cat:"Часы", em:"⌚", items:[
+   {name:"Замена батарейки", note:"<b>🛡 Гарантия:</b> китайская <b>Camelion</b> — <b>без гарантии</b>. Швейцарская <b>Renata</b> — <b>1 год</b>.<br><br>Цена зависит от батарейки (обычная/Renata/Swiss) и герметичности. Дай гарантию на ход.<br><br><b>Куда крутить:</b> винтовая крышка откручивается <b>против часовой</b> (открыть), закручивается по часовой. Резьба обычная (правая).<br><br><b>Виды крышек:</b><br>• <b>На защёлку (прижимная)</b> — не крутится. По краю выемка: поддень ножом-лопаткой и отщёлкни. <b>Держи палец у лезвия сверху крышки</b> — если нож сорвётся, палец остановит его и крышка не поцарапается (и не улетит). Обратно — вдави (пресс/ладонь).<br>• <b>Винтовая (резьбовая)</b> — с лапками/гранями или насечкой. Нужен ключ-открывашка (трёхлапый) или резиновый диск. Закручивай плотно, но без перетяга.<br>• <b>На винтиках (2–6 шт.)</b> — выкрути винты часовой отвёрткой, крышка снимется. Не потеряй винты.<br>• <b>Монокок</b> — задней крышки нет, разбирается спереди (через стекло/безель). Сложно, только с опытом.<br><br><b>Не перепутай:</b> если по краю выемка под нож и нет граней/лапок — крышка прижимная, крутить нельзя.<br><br><b>Внутри — что важно:</b><br>• <b>Прокладка (резинка)</b> под крышкой — вынь аккуратно, не порви, протри от грязи, смажь силиконовой смазкой и верни на место. Без неё нет влагозащиты.<br>• <b>Катушка</b> — тонкая медная обмотка на плате. Бывает <b>открытая</b> (видна обмотка) и <b>закрытая</b> (прикрыта платой/мостом). <b>Катушку НЕ трогай и не поддевай</b> — проволока тоньше волоса, порвёшь виток — часы встанут, ремонт дорогой. Работай в стороне от неё.<br>• <b>Батарейка</b> — ставь <b>точно тот же номер</b> (написан на самой батарейке: SR626SW / 377, CR2025 и т.п.). Не «похожую» по размеру — толщина и напряжение отличаются. Смотри маркировку на старой.<br><br><b>Как достать батарейку:</b><br>0. Если сверху <b>пластиковая деталь</b> (изолятор/держатель, часто белая или прозрачная) — она <b>прикрывает батарейку сверху</b>, изолирует контакт и держит её. <b>Сначала сфоткай или запомни, как она лежит</b> (какой стороной, куда усиками) — потом аккуратно сними, а при сборке <b>обязательно верни точно так же</b>. Без неё часы могут не пойти или коротить.<br>1. Посмотри, чем держится: <b>пружинная скоба/защёлка</b> или <b>винтик с прижимной пластиной</b>.<br>2. Скоба — отведи её в сторону пластиковой лопаткой/пинцетом (не металлом по плате — чтобы не коротнуть), батарейка выскочит.<br>3. Винтовой прижим — выкрути винтик, отведи пластину, вынь батарейку.<br>4. Не поддевай батарейку со стороны катушки. Бери за край, не замыкай контакты.<br>5. Новую ставь той же стороной (обычно «+» вверх), защёлкни фиксатор, проверь ход.<br><br>⚠️ <b>Батарейка отпрыгивает:</b> её подпирает пружинный контакт, поэтому при вынимании она выскакивает. Работай над лотком/салфеткой и прикрывай сверху пальцем или лопаткой — иначе улетит и потеряется.<br><br><b>Почему трудно поставить обратно:</b> тот же пружинный контакт выталкивает батарейку, если класть её просто сверху. Надо <b>завести один край под неподвижную лапку/зажим</b>, и только потом прижать противоположный край вниз — чтобы он проскочил под пружинную скобу. Частые ошибки: кладёшь поверх усиков держателя, а не под них; заходит с перекосом; или батарейка не того номера (толще). Заводи пинцетом/лопаткой, ровно, одним краем вперёд.<br><br><b>Как закрутить винтовую крышку обратно:</b><br>1. Поставь крышку ровно и <b>слегка прижми вниз</b>.<br>2. Чтобы попасть в резьбу и не сорвать её — сначала проверни <b>против часовой</b> до лёгкого щелчка/проседания (резьба совпала), потом крути по часовой.<br>3. Идёт туго с первого оборота или перекос — <b>не дави</b>, сними и зайди заново (иначе сорвёшь резьбу).<br>4. <b>Закручено, когда:</b> ход становится всё тяжелее и крышка упирается — дальше от руки/ключа не идёт. Сидит ровно, заподлицо, без зазора и перекоса. Перетягивать не надо.<br><b>Прижимную</b> крышку не крутят: поставь по пазам ровно и <b>равномерно вдави</b> (пресс или большими пальцами) до чёткого щелчка по всему краю.", tiers:[["Camelion (китайская)",500,500],["Renata (швейцарская)",900,1500]]},
+   {name:"Замена ремешка / браслета", note:"Ремешок кожа/силикон — просто. Браслет — подбор по ширине ушка (мм). Держи ходовые размеры.", tiers:[["Ремешок",700],["Браслет",1800]]},
+   {name:"Подгонка браслета по руке", note:"<b>Сколько звеньев снимать:</b> застегни на руке клиента, пусть сожмёт кулак. Собери слабину в нахлёст и посчитай, сколько звеньев уходит в нахлёст — столько и снимай. Проверка: под застёгнутый браслет должен плотно (с лёгким усилием) проходить указательный палец — не проваливаться свободно. <b>Сомневаешься — сними на одно меньше</b> (доснять легко). Ориентир по замеру: обхват запястья + 1.5–2 см, одно звено ≈ 5–10 мм.<br><br><b>Определи тип крепления</b> (видно с торца звена):<br><br><b>1. Фрикционный штифт (на трении)</b> — самый частый. На внутренней стороне стрелки → выбивай штифт строго по стрелке выколоткой или прессом. Обратно — по той же стрелке, до щелчка.<br><br><b>2. Винтовой</b> — с торца шлицевая головка. Держи отвёрткой с одной стороны, выкручивай с другой. Часто на фиксаторе резьбы — если не идёт, капни растворителя/прогрей, не срывай шлиц.<br><br><b>3. Штифт + втулка (разрезная)</b> — штифт выбивается, но внутри остаётся крошечная втулка. <b>Не потеряй её</b> — без неё звено не держится. При сборке втулка идёт первой.<br><br><b>4. С-образный зажим</b> — выдавливается в одну сторону плоскогубцами.<br><br><b>Главное:</b> снимай звенья симметрично с двух сторон замка, чтобы застёжка осталась по центру. Снятые звенья отдай клиенту в пакетике.<br><br><b>Нечётное число (напр. 3):</b> лишнее звено снимай сверху (со стороны 12 часов) — т.е. 2 сверху, 1 снизу. Застёжка должна лежать по центру низа запястья. Ориентир: сторона с отверстиями микро-подгонки = нижняя (6 ч), её трогай меньше; больше снимай с длинной половины. При <b>добавлении</b> — зеркально: лишнее звено ставь тоже сверху (2 сверху, 1 снизу). Правило: нечётное звено всегда на верхнюю (длинную) половину.", tiers:[["1 звено",150,200]]},
+   {name:"📋 Браслеты по маркам (шпаргалка)", note:"<b>Фрикционный штифт</b> (стрелка, выбивать):<br>Fossil, Michael Kors, Armani, Diesel, DKNY, Guess, базовые Casio и Edifice, Восток / российские, большинство fashion-часов.<br><br><b>Штифт + разрезная втулка</b> (не потеряй втулку!):<br>Seiko, Citizen, Orient, часть Casio.<br><br><b>Винтовые звенья</b> (отвёртка, держать с двух сторон):<br>Tissot, Longines, Hamilton, Rado, — и премиум: Rolex, Omega, TAG Heuer, Breitling.<br><br><b>Без съёмных звеньев:</b><br>Daniel Wellington и миланская сетка (mesh) — регулировка защёлкой, звенья не вынимают. Apple Watch (метал. link) — звенья вынимаются кнопкой без инструмента. Смарт-часы (Xiaomi, Amazfit) — ремешки на защёлке.<br><br>⚠️ Rolex / Omega / премиум-механику при сомнении не вскрывай — отправляй в сервис.", tiers:[]},
+   {name:"🎬 Фото / видео-инструкции по звеньям", note:"Пошаговые гайды с фото по каждому типу крепления (открываются в браузере):<br><br><b>Фрикционный штифт (Casio, Fossil, MK):</b><br>→ <a href='https://www.ifixit.com/Guide/How+to+Shorten+a+Watch+Band/145818' target='_blank' rel='noopener'>iFixit — базовый, пошагово</a><br>→ <a href='https://www.ifixit.com/Guide/Casio+Watchband+link+replacement-repair/50478' target='_blank' rel='noopener'>iFixit Casio</a><br><br><b>Штифт + втулка (Seiko, Citizen, Orient):</b><br>→ <a href='https://www.ifixit.com/Guide/Seiko+Strap+Adjustment/176432' target='_blank' rel='noopener'>iFixit Seiko</a><br>→ <a href='https://blog.esslinger.com/?p=8977' target='_blank' rel='noopener'>Esslinger: pin &amp; sleeve</a><br><br><b>Все типы сразу:</b><br>→ <a href='https://www.watchgecko.com/blogs/magazine/how-to-adjust-a-metal-bracelet-the-definitive-guide' target='_blank' rel='noopener'>WatchGecko — полный гайд</a><br>→ <a href='https://ichip.ru/sovety/ekspluataciya/kak-otregulirovat-remeshok-na-chasah-instrukciya-po-snyatiyu-segmentov-905202' target='_blank' rel='noopener'>На русском (iChip)</a><br><br><i>Совет: на YouTube вбей «[марка] bracelet link removal» — по конкретной модели найдёшь ролик за минуту.</i>", tiers:[]},
+   {name:"🧰 Инструмент для звеньев", note:"<b>Главное:</b><br>• <b>Браслетница</b> (станок-пресс для штифтов) + сменные иглы-пуансоны. Альтернатива — блок-подставка с выколоткой.<br>• <b>Набор выколоток (пинов)</b> 0.8–1.2 мм.<br>• <b>Маленький молоток</b> (если без станка).<br><br><b>Для винтовых:</b><br>• Часовые шлицевые отвёртки 1.2 / 1.4 / 1.6 мм.<br>• Фиксатор резьбы (слабый, Loctite 222) — капнуть при сборке.<br><br><b>Снять браслет с корпуса и мелочь:</b><br>• <b>Пружиноотвод</b> (spring bar tool) — вилка для шпилек/ушек.<br>• Тонкий пинцет и утконосы (для С-образных зажимов).<br>• Лупа или налобная лупа.<br><br><b>Чтобы не терять и не царапать:</b><br>• Лоток под мелкие детали (особенно втулки Seiko/Citizen).<br>• Коврик или замша на стол.<br><br><b>Минимум для старта:</b> браслетница с пинами + отвёртки + пружиноотвод + пинцет — это 90% случаев.", tiers:[]},
+   {name:"Замена стекла", note:"Минеральное / сапфир / пластик. Уточни тип и диаметр. Сапфир дороже.", tiers:[["Минеральное",1200],["Сапфир",2500]]},
+   {name:"Замена заводной головки / ушка / шпильки", note:"Мелкий механический ремонт. Шпильки и ушки — копеечно, но держи запас. Головка — цена <b>от 1500 ₽</b> (минимум), зависит от типа и подбора.", tiers:[["Шпилька / ушко",200],["Заводная головка (от)",1500,1500]]},
+   {name:"Ремонт механизма", note:"Кварц дешевле, механика дороже. Швейцарские — только после диагностики, не называй цену с ходу.", tiers:[["Кварцевый",2500],["Механический",4500]]},
+   {name:"Полировка корпуса / браслета", note:"Убирает царапины. Предупреди: снимается микрослой металла, с PVD-покрытием осторожно.", tiers:[["Корпус",1500,4000],["Браслет",1500,4000]]},
+   {name:"Чистка циферблата", note:"<b>⚠ Рискованно</b> — печать, разметка, люм и напыление легко снять вместе с краской (особенно винтаж). Предупреди клиента: результат не гарантирован, лучше меньше, чем переусердствовать.<br><br><b>Как делать (от щадящего к крайнему):</b><br>1. <b>Всухую</b> — сдуй пыль грушей/баллоном, смахни очень мягкой кистью. Прилипшее сними «ластиком-замазкой» (Rodico). Часто этого достаточно.<br>2. <b>Если нужна влага</b> — ватная палочка, <b>едва смоченная</b>, промакивающими движениями, <b>не тереть</b>.<br>3. <b>Спирт (изопропил)</b> — только если иначе никак, и <b>сначала проба с самого края</b> (или под ободком/стрелками, где не видно). Поползли буквы/краска/люм — <b>стоп</b>.<br>4. Не мочить обильно — разводы и пятна потом не вывести.", tiers:[["Чистка",500]]},
+ ]},
+ {cat:"Ключи", em:"🔑", note:"⚠ Если ключ не подошёл — заранее предупреди клиента: нужно снять видео, что ключ не открывает. Тогда переделаем бесплатно или вернём деньги.", items:[
+   {name:"Английский ключ (плоский)", note:"Самый ходовой. Копируется на станке: щуп (игла) идёт по оригиналу, фреза повторяет рез на заготовке.<br><br><b>📍 Ходовые заготовки:</b> APECS, DAM, FAVOUR — <b>стенд 4, 2-й ряд сверху</b>.<br><br><b>Как пилить (на копировальном станке):</b><br>Английские ключи режем на <b>левой части станка</b>.<br>1. <b>Подбери заготовку</b> по образцу — профиль паза, форма головки, длина и толщина должны совпасть. Приложи оригинал к заготовке — рёбра/паз в один в один.<br>2. <b>Зажми оба ключа в тисках:</b> оригинал — со стороны щупа, заготовку — со стороны фрезы. Оба <b>упри в упор по плечику</b> (стопу у головки) и выровняй по нижней грани — иначе нарезка сместится по длине.<br>3. <b>Проверь совмещение:</b> щуп и фреза должны стоять строго напротив одинаковых точек. Подведи вручную, глядя, что иглы совпадают.<br>4. <b>Пили:</b> включи станок, веди каретку <b>плавно и равномерно</b>, прижимая. Щуп повторяет впадины оригинала — фреза режет так же. На глубоких зубьях не спеши.<br>5. <b>Чистовой проход</b> — пройди ещё раз для точности.<br>6. <b>Сними заусенцы</b> щёткой/войлочным кругом, прочисти пазы.<br>7. <b>Проверь</b> копию в замке.<br><br><i>Очки надень, фрезу не трогай, следи за надёжным зажимом — вырвет ключ при слабой фиксации.</i>", tiers:[["Односторонний",300,300]]},
+   {name:"Финский / крестовой / сложный", note:"Больше профиль — дороже заготовка и время нарезки.", tiers:[["Дубликат",400]]},
+   {name:"Вертикальный ключ", note:"Вертикальная нарезка (перфорация/лазер). Сложнее обычного — нужна своя заготовка и станок. Цена <b>от 500 ₽</b> (минимум), дороже по сложности.", tiers:[["Дубликат (от)",500,500]]},
+   {name:"Флажковый ключ (Border)", note:"<b>📍 Заготовка Border — стенд 1, 3-й ряд снизу.</b><br>Флажковые ключи режем на <b>правой части станка</b>.<br><br><b>Как пилить:</b><br>• <b>Выравнивай по внутренней части</b> ключа, а не по кончику.<br>• Совмещение лови <b>по чирканью фрезы</b> — подводи, пока фреза чуть чиркнёт по заготовке, это и есть нужная точка.<br>• Если заготовка не совпадает по длине — <b>срезаем упор или кончик</b> (смотря что нужно: укоротить или подогнать посадку).<br>• Потом <b>подпиливаем конец надфилем</b>, чтобы и внутренняя часть, и край были ровные, однородные.<br><br><b>⚠ Клиента попроси проверять копию при ОТКРЫТОЙ двери.</b><br>Простыми словами: копия почти никогда не выходит идеально точной, а у длинных ключей даже маленькая погрешность важна — ключ может <b>закрыть замок, а обратно не повернуться</b>. На закрытой двери застрянет — человек <b>останется заперт</b> (или ключ сломается в замке). На открытой — не страшно: закрыл-открыл пару раз, убедился, что ходит в обе стороны, и только потом пользуйся.", tiers:[["Дубликат (от)",500,500]]},
+   {name:"Ключ / пульт шлагбаума (копия)", note:"Два разных типа — определи по образцу:<br><br>• <b>RFID-метка</b> (прикладывается к считывателю, как домофонный брелок) — обычно <b>EM-Marin 125 кГц</b> или Mifare. Копируется на дубликаторе на заготовку <b>T5577 / UID</b>, как домофонный ключ.<br><br>• <b>Радиопульт</b> (кнопка, открывает с расстояния, 433/868 МГц):<br>&nbsp;&nbsp;— <b>Фиксированный код</b> — копируется на <b>универсальный самообучаемый пульт</b> (поднёс оригинал, скопировал сигнал).<br>&nbsp;&nbsp;— <b>Плавающий / динамический код</b> (CAME, NICE, BFT, DoorHan, Rolling) — <b>напрямую не копируется</b>. Нужно либо прописать новый пульт в приёмник шлагбаума (доступ к блоку/мастер-пульт), либо брать совместимый пульт и обучить.<br><br><i>Сразу спроси: прикладывают или нажимают кнопкой? Какая марка/надпись на пульте? От этого зависит, возьмёшься или нет.</i>", tiers:[["RFID-метка",300],["Радиопульт (копия)",1000]]},
+   {name:"Дубликат пульта / брелока (ворота, шлагбаум)", note:"CAME, NICE, BFT и др. Плавающий код копируется не всегда — предупреди клиента.", tiers:[["Пульт",1500]]},
+   {name:"Автоключ (нарезка + чип)", note:"Нарезка ключа + прописка чипа/иммобилайзера. Цена сильно от марки. Сначала диагностика, потом цена.", tiers:[["Нарезка (обычный)",1200,1000],["Нарезка под чип",1800,2000],["Чип (прописка)",2500,2000]]},
+   {name:"Замена батарейки в автоключе / брелоке", note:"<b>🛡 Гарантия:</b> на <b>дорогую (швейцарскую)</b> батарейку — <b>полгода</b>. На японскую и китайскую — <b>гарантии нет</b>.<br><br>Монетка CR2032 / CR2025 / CR2016 — ставь ту же маркировку, что сняли (не путай толщину: 2032 толще 2025/2016).<br><br><b>Как вскрыть и поменять (общая инструкция):</b><br>1. Достань <b>аварийный (механический) ключ</b>. Чаще всего есть <b>кнопка/защёлка/слайдер</b>: нажми (или сдвинь) её и в этот момент тяни лезвие. Варианты: кнопка сбоку/сверху; сдвижной фиксатор вбок; реже — просто с усилием за кольцо без кнопки. Под вынутым ключом часто паз для вскрытия корпуса.<br>2. Открой корпус одним из способов (производитель оставляет паз/отверстие под аварийный ключ):<br>&nbsp;&nbsp;• <b>Надавить изнутри</b> — вставь лезвие аварийного ключа в паз/отверстие и надави/поддень изнутри на крышку, защёлка отпустит.<br>&nbsp;&nbsp;• <b>Провернуть в шве</b> — вставь лезвие (или лопатку) в шов и проверни, поддевая по периметру.<br>&nbsp;&nbsp;• <b>Сдвинуть крышку</b> — иногда задняя крышка съезжает вбок/вверх, а не поддевается.<br>&nbsp;&nbsp;• Реже — <b>винт</b> под шильдиком/наклейкой.<br>&nbsp;&nbsp;<b>Не металлической отвёрткой по лицевой стороне</b> — царапает. Без резкого усилия.<br>3. Сними крышку, <b>запомни/сфоткай ориентацию батарейки</b> (где «+», обычно к крышке).<br>4. Смотри, как держится батарейка:<br>&nbsp;&nbsp;• <b>Съёмная заглушка</b> — отщёлкни защёлку/язычок вбок или сдвинь/отверни держатель, потом вынимай. Мелкий фиксатор не потеряй.<br>&nbsp;&nbsp;• <b>Фиксатор на месте</b> — скобку/пружинку не снимаешь, а <b>выдвигаешь батарейку вбок из-под неё</b> (поддень неметаллом и сдвинь). Новую так же задвигаешь под фиксатор до упора.<br>&nbsp;&nbsp;Силой не дёргай — сначала пойми, откидывается фиксатор или батарейка выезжает.<br>5. Поддень старую <b>неметаллом</b> (чтобы не закоротить плату). Новую не хватай голыми пальцами за грани — жир даёт окисление и плохой контакт.<br>6. Собери <b>до щелчка по всему периметру</b>, вставь аварийный ключ. Проверь кнопки и дальность.<br><br><b>Exeed (смарт-ключ, как на видео):</b> вынь аварийный ключ снизу → в освободившийся паз вставь его лезвие (или лопатку) и, проворачивая, раздели половинки по шву. Внутри <b>CR2032</b>. Собрать до щелчка.<br><br><b>Разница по производителю:</b><br>• <b>Китайская</b> — дёшево, но реальная ёмкость маленькая, напряжение «плавает», садится быстро, иногда подтекает. Срок <b>~0,5–1 год</b>.<br>• <b>Японская</b> (Sony/Murata, Panasonic, Maxell) — стабильное напряжение, не течёт, оптимум цена/качество. Срок <b>~2–3 года</b>.<br>• <b>Швейцарская</b> (Renata) — премиум: максимальная стабильность, для дорогих ключей и точной электроники. Срок <b>~3–4 года</b>.<br><br><br><b>Чем плохо «плавающее» напряжение:</b> дешёвая батарейка проседает в момент нажатия (рывок тока на радиосигнал). Отсюда — <b>падает дальность</b> (открывает только вблизи), <b>срабатывает через раз</b>, <b>ложное «разряжен ключ»</b>, смарт-ключ может не ответить иммобилайзеру. Коварно: <b>тестером в покое показывает почти 3 В</b>, а под нагрузкой проваливается — на вид живая, а ключ барахлит.<br><i>Сроки примерные — зависят от модели ключа и как часто им пользуются.</i>", tiers:[["Китайская",250,250],["Японская",500,500],["Renata (швейцарская)",1000,1000]]},
+   {name:"Замена батарейки в ключе / пульте", note:"Быстрая допродажа к любому ключу. Держи ходовые CR2032/CR2025.", tiers:[["Замена",400]]},
+   {head:"🔑 Домофонные ключи", tiers:[]},
+   {name:"Домофонный ключ (таблетка)", note:"Dallas, Cyfral, Metakom, Em-Marin, Техком. Копируется на дубликаторе. Уточни формат по образцу.<br><br><b>🔵 Dallas (таблетка):</b> круглая металлическая «таблетка» ~17 мм в пластиковом брелоке, внутри чип DS1990A, протокол 1-Wire. Самый частый домофонный ключ (Vizit, Eltis, Cyfral и др.). Заготовки под копию: <b>RW1990</b> (основная), также TM-01 / TM2004.<br><br><b>Копирование на TMD-5S:</b><br>1. Включи прибор (центральная кнопка).<br>2. Приложи <b>оригинал</b> к контактам — прибор сам определит тип за секунду: на экране <b>DALLAS</b> и код (напр. 000000FBC52B). Если пишет <b>DS-ERR</b> — ключ читается с ошибкой (неверная контрольная сумма).<br>3. Убери оригинал, возьми <b>заготовку RW1990</b>, приложи к контактам.<br>4. Запись идёт автоматически через ~3 сек (или вручную кнопкой — зависит от настроек). Сигнал = готово.<br>5. Проверь копию: приложи её к прибору — должен показать тот же код и тип DALLAS.<br><br><i>Если домофон проверяет «финализацию» (неперезаписываемость), копия на RW1990 может не сработать — тогда нужна заготовка под конкретную систему.</i><br><br><b>📡 EM-Marin (бесконтактный, 125 кГц):</b> прикладывается к считывателю без контакта (Proximity). Оригиналы EM4100/EM4102 — код зашит на заводе, <b>на перезапись не годятся</b>, поэтому копию пишут на перезаписываемую заготовку <b>T5577</b> (также T5557 / EM4305).<br><b>На TMD-5S:</b> приложи ключ к <b>правой</b> стороне прибора (зона RFID 125 кГц) — определит EM-MARIN и код. Затем приложи заготовку <b>T5577</b> к той же зоне и запиши (авто ~3 сек или кнопкой). Проверь копию.<br><br><i>⚠ Пустая заготовка EM-Marin сама по себе <b>ничего не показывает</b> на приборе — это нормально: кода на ней ещё нет, считывается только оригинал. Заготовка нужна лишь на этапе записи.<br>Если после записи пусто / не пишется: 1) не та зона — EM-Marin это <b>125 кГц</b>, не прикладывай к 13,56 МГц; 2) заготовка не того типа — нужен <b>T5577/EM4305</b>, не Mifare; 3) заготовка запаролена (б/у) — нужен сброс; 4) плохой контакт — подвигай по центру антенны.</i><br><br><b>🟡 Cyfral / Metakom (контактные):</b> если прибор при чтении показал <b>CYFRAL</b> или <b>METAKOM</b> — полноценную копию (в их родном формате) пиши на заготовки <b>RW-15, ТМ-01А, RW-1.1, RW2017 или KC-07</b>.<br><i>На RW1990 / ТМ08 / ТМ-2004 такой ключ запишется только в формате Dallas — не все домофоны примут такую подмену. Поэтому для Cyfral/Metakom бери RW-15 (или аналог из списка).</i><br><br><b>🧹 Как стереть старый код:</b> заготовки <b>RW1990</b> (Dallas) и <b>T5577</b> (EM-Marin) перезаписываемые — при записи нового кода старый <b>затирается сам</b>, отдельно стирать не нужно. Если прибор не пишет (заготовка «финализирована»/защищена), в меню TMD-5S есть функция <b>стирания / разблокировки</b> заготовки — примени её, потом запиши заново. Заводской оригинал (EM4100 или обычный Dallas без RW) стереть нельзя — он только для чтения.<br><br><b>🟣 Техком (13,56 МГц):</b> Частота 13,56 МГц — прикладывай к <b>правой</b> зоне TMD-5S.<br><br><b>Запись:</b><br>1. Считай оригинал (тип покажет «Техком» / ТК-13/15/17).<br>2. Пиши <b>только на заготовку TKRF</b> (TKRF-v2 / TKRF-v3, универсальная TKRF UNI). Другие не подойдут.<br>3. Заготовку TKRF нужно <b>предварительно прописать, пока она в режиме Dallas</b>, и только потом записывать код.<br><br><i>Новые защищённые ТК-15М / ТК-17 копируются не всегда — нужна свежая прошивка и заготовка TKRF-3. Если прибор не берёт — честно скажи клиенту.</i>", tiers:[["Dallas",300,400],["EM-Marin",400,500],["Техком",600,500],["Cyfral / Metakom",300,1000]]},
+   {name:"Ключ Vizit (защищённый, Ultralight)", note:"<b>Как отличить формат (по блоку вызова):</b><br>• Буква <b>F</b> (напр. БВД-342F) → VIZIT-RF3 → <b>Mifare Ultralight, 13,56 МГц</b>, с защитой → заготовки <b>UL-5 / Ultra</b> (эта услуга, 800₽).<br>• Буква <b>R</b> без F → VIZIT-RF2 → <b>EM-Marin, 125 кГц</b> (обычная копия на T5577).<br>• На приборе: <b>13,56 МГц Ultralight = RF3</b> (UL-5/Ultra); <b>125 кГц EM-Marin = RF2</b> (T5577). Vizit принимает только свой формат.<br><br><b>📏 Сколько страниц считалось — такую заготовку и берём:</b><br>Приложи ключ к зоне 13,56 МГц и посмотри на экране число страниц:<br>• <b>16 стр.</b> → заготовка <b>UL-Y</b> (16-страничная).<br>• <b>20 стр.</b> → сначала <b>конвертируй в 41 стр.</b> (через iKey Express Pro, за 20 токенов), потом пиши на <b>Ultra</b> или <b>UL-5</b>.<br>• <b>41 стр.</b> → <b>UL-5</b> или <b>Ultra</b> (Ultra устарели, могут фильтроваться домофоном).<br>• <b>44 стр.</b> → заготовка <b>UL-2</b> (на 44 страницы).<br>• <b>34 стр.</b> → ключ 41-страничный, но всё после 34-й <b>закрыто паролем</b> (см. ниже).<br><br><b>⚠ Прошивка:</b> для UL-5 нужна прошивка TMD-5S <b>не ниже 1.78</b> — иначе запись испортит заготовку.<br><br><b>✅ Обычная запись (ключ читается полностью, 41 стр.):</b><br>1. Приложи оригинал — прибор покажет тип Ultralight, UID и число страниц.<br>2. Нажми «Запись», приложи заготовку (UL-5 или Ultra), дождись записи.<br>3. Заготовку иногда надо предварительно прописать в режиме Dallas, потом код.<br>4. Проверь копию.<br><br><b>🔒 Если считалось 34 стр. (запаролен) — копия через SMKey Online:</b><br><i>Платная онлайн-функция (списывает ~20 токенов с дубликатора). Работает только с метками Mifare/Vizit (Ultralight).</i><br><br><b>На ПК (iKeyBase):</b><br>1. Подключи TMD-5S к ПК по USB, запусти <b>iKeyBase</b>. При чтении запароленного ключа программа выдаст сообщение.<br>2. Нажми <b>SMKey Online</b> → «Начать».<br>3. Подтверди списание токенов («Да»).<br>4. После завершения убери оригинал, положи заготовку — ключ запишется.<br><br><b>На Android (iKey Express Pro):</b><br>1. Запусти <b>iKey Express Pro</b>, считай ключ через TMD-5S — выдаст сообщение о пароле.<br>2. Режим: <b>Копия через SMKey Online</b> → «Пуск».<br>3. Подтверди списание.<br>4. Убери оригинал, положи заготовку — ключ запишется.<br><br><b>🔄 Конвертация 20 стр. → 41 стр. (Android, iKey Express Pro):</b><br>1. Считай 20-страничную метку через TMD-5S.<br>2. Убери оригинал — на телефоне появится уведомление.<br>3. Нажми <b>Ultralight 41</b> → подтверди «Да» (20 токенов).<br>4. После конвертации нажми <b>«Запись»</b> и положи заготовку <b>Ultra или UL-5</b> на дубликатор.<br><i>Программы: ПК — ikey.ru/ikeyBase-desktop, Android — ikey.ru/ikey-express.</i><br><br><b>UL-5 или Ultra — как выбрать:</b><br>• После чтения прибор подсказывает заготовку (может написать «требуется заготовка на N страниц») — ориентируйся на это.<br>• <b>Ultra</b> — универсальная, перезаписываемая: бери по умолчанию и обязательно для <b>20-страничных</b>.<br>• <b>UL-5</b> — дешевле, но одноразовая: для обычных Ultralight, когда уверен.<br>• Сомневаешься / ключ защищённый — ставь <b>Ultra</b>. <i>Ошибся с UL-5 — в брак; Ultra перезапишешь.</i>", tiers:[["Копия",800,1000]]},
+   {name:"Ключ-карта Mifare (13,56 МГц)", note:"Прикладывай к <b>правой</b> зоне TMD-5S (RFID 13,56 МГц). Два вида:<br>• <b>Mifare Ultralight</b> — память открытая, копируется как Vizit на заготовки <b>UL-5 / Ultra</b> (см. карточку «Ключ Vizit»).<br>• <b>Mifare Classic</b> — <b>шифрованный</b>, секторы закрыты ключами. Копия <b>только после полного чтения</b> данных (прибор должен подобрать ключи сектора) — не все читаются. Пишется на заготовку с перезаписываемым UID (<b>MF Zero / «китайская» UID</b>).<br>Если читается не полностью — часть домофонов проверяет закрытый сектор, копия может не работать. Предупреди клиента.<br><br><b>📘 Mifare Classic на TMD-5S — по шагам (инструкция производителя):</b><br><b>Шаг 1. Проверка.</b> Приложи ключ и нажми <b>«ПРОВЕРКА»</b> — прибор покажет, какие секторы открыты (так выбираем способ копирования). На экране две строки A и B: <b>O</b> = открыт, <b>X</b> = закрыт.<br>• Везде <b>«O»</b> (или «Z») → копируем кнопкой <b>«ВСЕ»</b> (шаг 2).<br>• Есть <b>хотя бы один «O»</b>, остальные «X» → копируем функцией <b>«Поиск криптоключа»</b> (в приложении).<br>• Везде <b>«X»</b> → функция <b>«SMKey online»</b>. Доступна только в приложении на ПК и Android.<br><b>Шаг 2. Копирование открытых секторов.</b><br>1. Приложи ключ — на экране «Читать все сектора?».<br>2. Нажми <b>«все»</b>.<br>3. После удачного чтения появится «Поднесите заготовку Mifare для записи» (на экране видны ключ, сектор и UID).<br>4. Убери оригинал, поднеси <b>заготовку</b>: <b>MF ZERO, MF OTP 2.0, MF-3, MF-3.2</b>.<br>5. Появится надпись <b>«ЗАПИСАНО»</b> — готово. Проверь копию.<br>Программы: <b>iKeyBase</b> (ПК и iOS), <b>iKey Express Pro</b> (Android), ПК-версия — ikey.ru/ikeyBase-desktop.<br><br><b>Шаг 3. Поиск криптоключа</b> (если часть секторов «O», часть «X»):<br><i>Прибор сам подбирает ключи к закрытым секторам. Оригинал всё время лежит на приборе!</i><br><b>На ПК (iKeyBase):</b> подключи TMD-5S по USB → иконка <b>«Поиск криптоключа»</b> → «Начать». Если один сектор считается по кругу <b>&gt;10 мин</b> — смени режим на <b>«Продвинутый на сервере»</b>. После чтения убери оригинал → <b>«Записать все сектора»</b> → заготовка <b>MF-3.2 или MF4</b>.<br><b>На Android (iKey Express Pro):</b> режим <b>«Поиск криптоключей Mifare»</b> → «поиск». По кругу — <b>«Продвинутый (сервер)»</b>. Затем убери оригинал → <b>«Запись»</b> → заготовка MF-3.2 или MF4.<br><b>На iPhone (iKeyBase):</b> вкладка <b>TMD5S</b> → из списка <b>«Поиск криптоключа»</b> → «найти ключи и считать данные» → тип ключа <b>A&amp;B</b> → убери оригинал → «записать все сектора» → заготовка MF-3.2.<br><br><b>Шаг 4. SMKey Online</b> (если <b>все «X»</b> — всё закрыто паролем):<br><i>Платная онлайн-расшифровка, списывает ~20 токенов с дубликатора.</i><br><b>На ПК (iKeyBase):</b> иконка <b>SMKey Online</b> → «Начать» → подтверди списание → после завершения убери оригинал → «записать все сектора» → заготовка MF-3.2 или MF4.<br><b>На Android (iKey Express Pro):</b> режим <b>«Копия через SMKey Online»</b> → «пуск» → подтверди списание → дождись расшифровки → «записать» → заготовка MF-3.2 или MF4.<br><i>⚠ На iPhone режимы «Продвинутый на сервере» и «SMKey Online» недоступны.</i><br><br><b>Копия по UID (кнопка «вниз» на TMD-5S):</b> после чтения ключа нажми <b>кнопку «вниз»</b> — прибор перейдёт в режим копирования только <b>UID</b> (серийного номера), без содержимого памяти. Когда так делать:<br>• Домофон/СКУД проверяет <b>только UID</b> карты — копии серийника достаточно.<br>• <b>Mifare Classic</b> с закрытыми секторами, но система читает только UID — копия сработает.<br>• Нужна быстрая копия и полный дамп не требуется/не читается.<br>Пиши на заготовку с <b>перезаписываемым UID</b> (MF Zero / UID-заготовка).<br><i>Если домофон проверяет данные в секторе, а не только UID — копия по UID не подойдёт, нужен полный дамп.</i><br><br><b>📡 Ростелеком (RT.RU) / Дом.ру / Спутник — копия по UID:</b><br><i>Ключи этих провайдеров — Mifare Classic (13,56 МГц), домофон проверяет только серийный номер (UID), поэтому хватает копии UID. У многих UID даже напечатан на самом ключе.</i><br>1. В меню TMD-5S выбери режим <b>«Копирование UID»</b> — на экране «Приложите метку».<br>2. Приложи <b>оригинал</b> к зоне 13,56 МГц. Прибор покажет <b>UID, SAK, ATQA и тип MF CLASSIC</b> (у некоторых — 7-байтный UID, SL3).<br>3. Нажми <b>«Запись UID»</b> (кнопка СОХР).<br>4. «Приложите метку» — убери оригинал, приложи <b>заготовку с перезаписываемым UID</b> (MF Zero / «китайская» UID-заготовка).<br>5. Дождись записи — копия готова, проверь на домофоне.<br><i>⚠ Если домофон вдруг проверяет не только UID, а данные сектора — копия по UID не сработает, нужен полный дамп (Поиск криптоключа / SMKey Online).</i>", tiers:[["Открытые сектора (без телефона)",500,500],["Закрытые / с телефоном",600,1000]]},
+   {name:"Ключ Eltis EMF (Mifare, смарт-копия)", note:"Домофоны <b>Eltis</b>, ключ <b>EMF</b> — это <b>Mifare Classic</b>, но <b>«с динамикой»</b>: данные в ключе меняются, поэтому обычная копия <b>1 к 1 не работает</b>. Нужна функция <b>«Смарт-копия Eltis»</b> (модифицирует дамп). Делается через приложение <b>iKey Express Pro</b> + дубликатор TMD-5S (онлайн-функция, списывает ~100 токенов).<br><br><b>Как копировать:</b><br>1. Подключи TMD-5S к телефону (Bluetooth), открой <b>iKey Express Pro</b> → «Работа с устройством» → «Работа с дубликатором».<br>2. Приложи <b>оригинал Eltis</b> к TMD-5S (зона 13,56 МГц). Прибор определит <b>Mifare Classic</b>, приложение считает полный дамп (режим Nested — сам подбирает ключи секторов).<br>3. Появится <b>«Дамп Eltis»</b> с предупреждением: копия 1 к 1 не гарантируется — используй смарт-копирование.<br>4. Запусти <b>«Смарт копия Eltis»</b> → подтверди <b>«ДА»</b> (спишется ~100 токенов). Программа сама модифицирует дамп.<br>5. Когда попросит — приложи <b>пустую заготовку Mifare Classic с перезаписываемым UID</b> (<b>MF Zero</b> / «китайская»).<br>6. Сообщение <b>«Копия Eltis с динамикой создана и успешно записана на заготовку»</b> — готово. Можно сохранить дамп в базу. Проверь на домофоне.<br><br><i>⚠ Без смарт-копии (простой копией UID или дампа 1:1) ключ Eltis EMF чаще всего <b>не работает</b>. Нужны токены на дубликаторе и интернет.</i>", tiers:[]},
+   {name:"Ключ Mifare Plus (SL3) — ПИК, Факториал", note:"Это <b>Mifare Plus SE/SL3</b> (AES-шифрование, 7-байтный UID). При чтении прибор показывает <b>«MF PLUS SE 1k SL3»</b>. Полностью расшифровать такой ключ нельзя — есть два пути.<br><br><b>1️⃣ Копия по UID (если домофон проверяет только UID):</b><br>1. Прочитай оригинал на TMD-5S — покажет UID, SAK:20, ATQA:0044, <b>MF PLUS SE 1k SL3</b>.<br>2. Режим <b>«Запись UID»</b> (кнопка СОХР).<br>3. Приложи заготовку с перезаписываемым UID (<b>MF Zero</b> / «китайская»). Запишется только серийник.<br><i>Сработает, только если домофон проверяет лишь UID. Многие новые ПИК/Факториал проверяют данные — тогда нужен способ 2.</i><br><br><b>2️⃣ Online-копия (iKey Express Pro — для ПИК, Факториал, Vizit):</b><br><i>Онлайн-функция, списывает токены с баланса. Работает с метками от считывателей iL (домофоны Метаком, Элтис, ПИК, Факториал и т.п.).</i><br>1. Подключи TMD-5S к телефону (Bluetooth), открой <b>iKey Express Pro</b> → «Работа с устройством» → <b>«Online функции»</b> (копия Vizit / Факториал / ПИК).<br>2. <b>Шаг 1 — определение типа метки:</b> приложи оригинал к считывателю TMD-5S.<br>3. Программа обработает и покажет <b>«Данные переданы. Уберите оригинал, положите заготовку MFP»</b>.<br>4. Убери оригинал, приложи заготовку <b>MFP (Mifare Plus)</b> — копия запишется.<br>5. Можно сохранить дамп в базу. Проверь на домофоне.<br><i>⚠ Нужны токены на балансе и интернет. Для Mifare Plus обязательно заготовка <b>MFP</b> (обычная MF Classic не подойдёт для полной копии).</i>", tiers:[["Копия",1000,1000]]},
+   {name:"📋 Шпаргалка по ключам (просто)", note:"<b>Всего 3 способа копирования:</b><br>1. <b>Просто скопировать</b> — обычные ключи (Dallas, Cyfral/Metakom, EM-Marin). Ничего не нажимаешь.<br>2. <b>Копия по UID</b> — кнопка «вниз», для Mifare-карт, когда домофон читает только номер.<br>3. <b>С телефоном</b> (iKey Express) — защищённые/сложные (Mifare Classic, Vizit) и работа с базой.<br><br>Приложи ключ к прибору — он сам покажет тип. Дальше смотри таблицу: какую заготовку взять и надо ли нажимать кнопку.<br><table class='reftbl'><tr><th>Какой ключ</th><th>Заготовка</th><th>Что нажать</th></tr><tr><td><b>Dallas</b> — круглая металлическая «таблетка»</td><td>RW1990</td><td>ничего, просто пиши</td></tr><tr><td><b>Cyfral / Metakom</b> — тоже таблетка (прибор подпишет)</td><td>RW-15 / KC-07</td><td>ничего</td></tr><tr><td><b>EM-Marin</b> — бесконтактный брелок</td><td>T5577</td><td>ничего</td></tr><tr><td><b>Mifare</b> — бесконтактная карта/брелок</td><td>MF Zero (UID)</td><td><b>нажми «вниз»</b> → копия по номеру</td></tr><tr><td><b>Vizit</b> — домофон с буквой «F»</td><td>UL-5 / Ultra</td><td>см. карточку «Ключ Vizit»</td></tr><tr><td><b>Техком</b></td><td>TKRF</td><td>ничего (заготовку сперва «прописать»)</td></tr></table><br><b>Как делать (по шагам):</b><br>1. Приложил оригинал — прибор показал тип.<br>2. Приложил нужную заготовку из таблицы.<br>3. Звук/надпись — готово. Проверь копию.<br><br>Таблетки (Dallas, Cyfral, Metakom) прикладывай к <b>контактам</b>, бесконтактные карты — к <b>правому боку</b> прибора.<br><br><b>Про кнопку «вниз» (UID):</b> нужна только для Mifare, когда домофон проверяет лишь <b>номер</b> карты. Нажал «вниз» → приложил UID-заготовку. Если копия не сработала — значит домофон смотрит не только номер, UID не подойдёт.<br><br><b>Когда нужен телефон (приложение iKey Express):</b><br>• Обычные ключи (Dallas, EM-Marin, простой Mifare по UID, Техком) — делаются <b>без телефона</b>, всё на приборе.<br>• Телефон нужен для <b>сложных</b>: Mifare Classic с закрытыми секторами (приложение помогает достать данные/подобрать ключи), защищённые Vizit и новые метки, когда прибор сам не читает полностью.<br>• А ещё — чтобы вести <b>базу</b>: сохранять ключи, записывать из базы, большой архив.<br>• Как подключить: включи Bluetooth → открой <b>iKey Express</b> → привяжи прибор. Дальше читаешь ключ, данные идут в приложение.<br><br><i>Vizit, Техком и новые защищённые иногда не копируются вообще — это нормально, честно скажи клиенту.</i>", tiers:[]},
+ ]},
+ {cat:"Одежда", em:"🧥", items:[
+   {name:"Замена бегунка (собачки) на молнии", note:"Куртки, сумки, джинсы. Меняется без распарывания, если сама молния целая. <b>Подбери размер и тип бегунка</b> (витая/тракторная/металл, номер выбит на старой собачке).<br><br><b>Как делать (один бегунок):</b><br>1. <b>Сверху скуси кусачками верхний стопор</b> (ограничитель) с той стороны ленты, где будешь снимать бегунок. Снизу мешает разъём, поэтому заходят с верха.<br>2. Сними старый бегунок, <b>надень новый</b> — тем же номером и типом (на куртке — со штифтом/пином под разъём).<br>3. <b>Поставь стопор обратно наверх</b>, чтобы бегунок не соскакивал: металлический обжать плоскогубцами, либо намотать и прошить несколько плотных витков ниткой.<br><br><b>Два бегунка (двухзамковая — длинные куртки/пуховики):</b><br>• Молния открывается и сверху, и снизу. Бегунки стоят <b>устьями друг к другу</b> (широкими краями, где зубья расходятся): верхний тянется вверх, нижний — вниз.<br>• <b>Проверка:</b> собранная пара похожа на <b>песочные часы</b> — тела вместе, язычки смотрят в разные стороны (вверх и вниз). Если язычки с одной стороны — перевернул не тот бегунок.<br>• Сними верхние стопоры с обеих лент.<br>• Сначала надень <b>нижний</b> бегунок <b>перевёрнутым</b> (пулером вниз), затем <b>верхний</b> нормально (пулером вверх) — широкие края смотрят друг на друга.<br>• Снизу собери разъём: заведи <b>штифт в гнездо</b> до упора и сведи бегунки.<br>• Верни верхние стопоры. Оба бегунка — одного номера и типа.", tiers:[["Стандарт",600,600],["Дорогие вещи",1000,1000]]},
+   {name:"Замена молнии", note:"Если молния порвана целиком. Распарывается шов, вшивается новая. Уточни цвет и длину.", tiers:[["Куртка",1500],["Брюки / джинсы",800]]},
+   {name:"Подшить брюки / джинсы", note:"Укоротить по длине. Джинсы с сохранением фабричного края дороже. Спроси, с каким каблуком меряли.", tiers:[["Брюки",600],["Джинсы (родной край)",900]]},
+   {name:"Ушить по фигуре", note:"В талии, по бокам, рукава. Цена от сложности и кол-ва швов.", tiers:[["Простое",800],["Сложное",2000]]},
+   {name:"Пришить пуговицу / кнопку / крючок", note:"Мелочь, быстрая допродажа.", tiers:[["Пуговица",150],["Кнопка / крючок",300]]},
+   {name:"Установка кнопок на куртку", note:"Металлические кнопки (клёпки) ставятся прессом/клепальником. Цена за <b>одну</b> кнопку. Подбери размер и тип (кольцевая/пружинная), не перетяни — порвёшь ткань. <b>Ходовой размер — 15 мм.</b><br><br><b>Кнопка = 4 части:</b> сверху <b>шляпка</b> + <b>розетка (мама)</b>, снизу <b>стержень</b> + <b>пуговка (папа)</b>. На пресс ставятся матрицы (пуансоны) под твой размер.<br><br><b>Как ставить:</b><br>1. <b>Наметь точки</b> на обеих полах так, чтобы половинки совпали при застёгивании. Проверь симметрию.<br>2. <b>Укрепи тонкую ткань</b> — подложи с изнанки флизелин/кусочек ткани, иначе кнопка вырвет «с мясом».<br>3. Шилом/пробойником сделай отверстие под стержень.<br>4. <b>Низ:</b> в нижнюю матрицу — шляпку, сверху ткань, сверху розетку → нажми пресс. Проверни другую половину: стержень снизу, сверху пуговка → пресс.<br>5. <b>Жми плавно до упора.</b> Перетянешь — лопнет колпачок/порвёшь ткань; недожмёшь — болтается и разваливается.<br>6. <b>Проверь:</b> застёгивается с чётким щелчком, части не крутятся, верх и низ соосны.", tiers:[["За штуку",300,300]]},
+   {name:"Замена подкладки", note:"Куртка/пальто. Трудоёмко — распороть, выкроить, вшить.", tiers:[["Частично",1500],["Полностью",3500]]},
+ ]},
+ {cat:"Заточка", em:"🔪", items:[
+   {name:"Нож кухонный (обычный)", note:"Обычная сталь. Правка на камне/станке + доводка. Керамику и японскую сталь — осторожно, другой угол.", tiers:[["1 нож",250,400]]},
+   {name:"Нож хороший / поварской", note:"Углеродка/дорогая сталь — аккуратный угол, не перегревай на станке (отпуск кромки).", tiers:[["1 нож",500]]},
+   {name:"Ножницы", note:"Бытовые и портновские. Точатся по своей фаске, винт не трогать.", tiers:[["Бытовые",300],["Портновские",500]]},
+   {name:"Мясорубка (нож и сетка)", note:"Режут <b>в паре</b>: крестовый <b>нож</b> и <b>сетка (решётка)</b> — не остриём, а плотно прилегающими <b>плоскостями</b>. Со временем плоскости вырабатываются, появляется зазор — мясо мнётся, а не режется. Заточка = <b>шлифовка плоскости</b> до ровной/зеркальной, чтобы нож и сетка снова плотно прилегали.<br>• <b>Сетка</b> — плоская и симметричная с двух сторон, точится <b>с обеих сторон</b> (можно переворачивать). <b>500 ₽ за сторону</b>.<br>• <b>Нож</b> — рабочая сторона прилегает к сетке. Двухсторонний (реверсивный) нож точится с обеих сторон, односторонний — с одной. <b>500 ₽ за сторону</b>.<br><i>Шлифуй на ровном абразиве (плоскошлиф/мелкая наждачка на стекле) до зеркала, не заваливая плоскость. Проверь прилегание ножа к сетке на просвет.</i>", tiers:[["Нож (сторона)",500,500],["Сетка (сторона)",500,500]]},
+   {name:"Машинка для стрижки (ножи)", note:"Заточка ножевого блока на спецстанке.", tiers:[["Комплект",500]]},
+   {name:"Секатор / топор", note:"Садовый инструмент. Одна фаска, грубо + доводка.", tiers:[["Секатор",400],["Топор",500]]},
+   {name:"Коньки", note:"Заточка лезвий на станке с профилем (жёлоб/радиус). Фигурные и хоккейные — разный профиль, уточни. Цена за пару.<br><br><b>Жёлоб (радиус заточки, ROH)</b> — глубина вогнутой канавки между кромками:<br>• <b>~16 мм (5/8″)</b> — универсальный, самый ходовой. Баланс сцепления и скольжения.<br>• <b>~12–13 мм (1/2″)</b> — глубже: резче держит лёд, лучше в поворотах, но медленнее и быстрее тупится. Для манёвренного катания, лёгких.<br>• <b>~19 мм (3/4″) и больше</b> — мельче: лучше скольжение и скорость, меньше цепляет. Для тяжёлых, начинающих, скоростного бега.<br>• Фигурные и хоккейные — разный профиль, у фигурных не трогай зубцы-носок.<br><br><b>⚠ Спроси у клиента:</b> хоккей или фигурка, какой жёлоб привык, уровень/вес, были ли прошлые заточки и «завалы».<br><br><b>🔧 Проверка станка:</b> раз в смену приложи линейку/угольник поперёк лезвия — обе кромки должны быть на одном уровне. Если одна выше (станок сбит) — конёк уводит, подстрой перед работой.<br><br><b>После заточки — снять заусенец:</b> на кромках остаётся тонкий завал металла (заусенец/wire edge). Пройди бруском/пилочкой <b>вдоль лезвия (параллельно коньку)</b> по боковой грани, лёгкими движениями, пока кромка не станет гладкой. Иначе конёк цепляет и быстро тупится.", tiers:[["Пара",400,400]]},
+ ]},
+ {cat:"Копи-центр", em:"🖨️", items:[
+   {name:"Печать / копия (A4)", note:"Распечатка с флешки/почты/телефона и копирование документов. Уточни: ч/б или цвет, одна/две стороны. За лист.", tiers:[["Ч/б A4",15,20],["Цветная A4",50,50],["A3 (ч/б и цвет)",80,100]]},
+   {name:"Сканирование", note:"На почту или флешку. Для госуслуг обычно 300 dpi, PDF.", tiers:[["A4",40,50],["A3",90,100]]},
+   {name:"Ламинирование", note:"Защита документов. Цена от размера.", tiers:[["A4",120,300],["A5 / A6",80,200]]},
+   {name:"Брошюровка / переплёт на пружину", note:"Дипломы, отчёты. Цена за лист — всё включено (пружина + обложки). Умножаешь на кол-во листов — и готовая цена.", tiers:[["За лист (всё включено)",10,10]]},
+   {name:"Фото на документы", note:"Паспорт, виза, права — разные размеры и фон. Уточни назначение. Обычно комплект 4–6 шт.", tiers:[["Комплект",400,600]]},
+   {name:"Печать фотографий", note:"Ходовой формат 10×15. Другие — дороже за лист.", tiers:[["10×15",40,50],["A4 фото",150,200]]},
+   {name:"Печать круглая (ИП/ООО)", note:"На автоматической оснастке Trodat/Colop. Нужен макет или образец. Срок — обычно в день обращения. <b>⚠️ Делай только по заявке владельца — не копируй чужие печати и печати госорганов.</b>", tiers:[["Авто-оснастка 40 мм",700],["Карманная оснастка",500]]},
+   {name:"Штамп прямоугольный (текстовый)", note:"«Оплачено», «Копия верна», адресный, с реквизитами. Цена от размера и числа строк.", tiers:[["Стандартный",900]]},
+   {name:"Замена клише (своя оснастка)", note:"Клиент приносит свою оснастку — меняешь только резинку (клише). Дешевле новой.", tiers:[["Клише",400]]},
+   {name:"Факсимиле (подпись)", note:"Клише с подписью на оснастке. Только по личной заявке владельца подписи.", tiers:[["Факсимиле",600]]},
+ ]},
+ {cat:"Ремонт техники", em:"🧰", note:"Средние рыночные цены за работу, без запчастей. Точно — после диагностики.", items:[
+   {name:"Диагностика", note:"Часто бесплатно при согласии на ремонт, иначе — фикс.", tiers:[["Диагностика",500]]},
+   {name:"Стиральная машина", note:"Цена за работу, запчасть отдельно. Подшипники — самый трудоёмкий ремонт.", tiers:[["Замена ТЭНа",1500],["Замена помпы (насоса)",1500],["Замена ремня",1000],["Замена амортизаторов",1800],["Замена манжеты люка",2000],["Замена подшипников",4500]]},
+   {name:"Холодильник", note:"Фреон и компрессор — с оборудованием. Цена за работу.", tiers:[["Замена термостата/реле",1500],["Заправка фреоном",2800],["Замена компрессора",4500],["Замена уплотнителя двери",2000]]},
+   {name:"Посудомоечная машина", note:"Частые поломки — засор и помпа.", tiers:[["Чистка/ремонт помпы",1800],["Замена ТЭНа",2000],["Прочистка засора",1500]]},
+   {name:"Микроволновка", note:"Магнетрон и слюда — самое ходовое.", tiers:[["Замена магнетрона",1800],["Замена слюды",500],["Замена двери/переключателя",1000]]},
+   {name:"Мелкая техника", note:"Чистка, замена шнура, кнопок, ТЭНов, щёток.", tiers:[["Пылесос",1000],["Утюг",800],["Чайник",700],["Фен",900],["Мультиварка",1200]]},
+   {name:"Принтеры / МФУ", note:"Лазерные и струйные. Заправка — самое ходовое. Прошивка снимает блокировку чужих/неоригинальных картриджей.", tiers:[["Заправка картриджа (лазер)",500],["Замена чипа картриджа",300],["Прочистка головки (струйный)",800],["Установка СНПЧ (струйный)",1500],["Замена ролика захвата",800],["Замена термоблока (печки)",1500],["Прошивка / сброс блокировки",1000],["Чистка/ТО принтера",800]]},
+ ]},
+ {cat:"Ремонт телефонов", em:"📱", note:"Цены сильно зависят от модели (iPhone / Android) — указано «от». Запчасть обычно отдельно.", items:[
+   {name:"Диагностика", note:"Часто бесплатно при ремонте.", tiers:[["Диагностика",500]]},
+   {name:"Замена аккумулятора", note:"От модели. iPhone дороже Android.", tiers:[["от",1500]]},
+   {name:"Замена дисплейного модуля", note:"Полная замена экрана в сборе. От модели.", tiers:[["от",3000]]},
+   {name:"Замена стекла (переклейка)", note:"Матрицу сохраняем, меняем только стекло — дешевле модуля. Нужен сепаратор/ламинатор.", tiers:[["от",2500]]},
+   {name:"Замена разъёма зарядки", note:"Не заряжается/болтается шнур. Пайка нижнего шлейфа.", tiers:[["от",1500]]},
+   {name:"После воды (чистка)", note:"Чем раньше принесут — тем лучше. Чистка платы, сушка, оценка.", tiers:[["от",2000]]},
+   {name:"Замена задней крышки/стекла", note:"Разбита задняя крышка. На iPhone — сложнее (лазер).", tiers:[["от",1800]]},
+   {name:"Замена камеры / динамика / микрофона", note:"Частые мелкие поломки. От модели.", tiers:[["от",1500]]},
+   {name:"Замена кнопок (вкл / громкость)", note:"Залипает/не нажимается. Пайка шлейфа.", tiers:[["от",1500]]},
+ ]},
+];
+(function(){try{const s=JSON.parse(localStorage.getItem('db:catalog'));if(Array.isArray(s)&&s.length){DATA.length=0;s.forEach(x=>DATA.push(x));}}catch(e){}})();
+function saveCat(){storeSet('db:catalog',JSON.stringify(DATA));}
+
+/* ===== синхронизация с сервером (общая база) ===== */
+const SYNC={url:'api.php',token:'mvl-dombyta-7Kq2Xp9fR4tB',on:true};
+function remoteSet(k,v){if(!SYNC.on)return;try{fetch(SYNC.url,{method:'POST',headers:{'Content-Type':'application/json'},keepalive:true,body:JSON.stringify({action:'set',token:SYNC.token,key:k,value:v})}).catch(()=>{});}catch(e){}}
+function remoteDel(k){if(!SYNC.on)return;try{fetch(SYNC.url,{method:'POST',headers:{'Content-Type':'application/json'},keepalive:true,body:JSON.stringify({action:'del',token:SYNC.token,key:k})}).catch(()=>{});}catch(e){}}
+function storeSet(k,v){let ok=true;try{localStorage.setItem(k,v)}catch(e){ok=false}remoteSet(k,v);return ok;}
+function pullAll(cb){if(!SYNC.on){cb&&cb();return;}fetch(SYNC.url+'?action=getall&token='+encodeURIComponent(SYNC.token)).then(r=>r.json()).then(j=>{if(j&&j.data){Object.keys(j.data).forEach(k=>{try{localStorage.setItem(k,j.data[k])}catch(e){}});}try{const s=JSON.parse(localStorage.getItem('db:catalog'));if(Array.isArray(s)&&s.length){DATA.length=0;s.forEach(x=>DATA.push(x));}}catch(e){}}).catch(()=>{}).finally(()=>{cb&&cb();});}
+
+const PAYS={cash:{l:"Наличные",c:"var(--green)",bg:"var(--green-soft)"},
+            card:{l:"Картой",c:"#6a4ea3",bg:"#efeaf8"},
+            transfer:{l:"Перевод",c:"var(--blue)",bg:"var(--blue-soft)"},
+            unpaid:{l:"Не оплачено",c:"var(--accent)",bg:"var(--accent-soft)"}};
+const PAYORDER=["cash","card","transfer","unpaid"];
+const RATE=0.40; // доля мастера от суммы заказов (вкл. неоплаченные)
+const STATUS={work:{l:"🔧 В работе",c:"#b26a00",bg:"#fff3e0"},ready:{l:"✅ Готов",c:"#00796b",bg:"#e0f2f1"},cancel:{l:"❌ Отмена",c:"#c0392b",bg:"#fdecea"}};
+const STATUSORDER=["work","ready","cancel"];
+const LOCS=[{k:"put",l:"Путилково"},{k:"kor",l:"Коровинка"}];
+function locName(k){const f=LOCS.find(x=>x.k===k);return f?f.l:k;}
+let loc=(function(){try{return localStorage.getItem('db:loc')||'put'}catch(e){return 'put'}})();
+
+let mode='shift', activeCat='Все', supAddLoc='put';
+const main=document.getElementById('main');
+const pills=document.getElementById('pills');
+const search=document.getElementById('search');
+const legend=document.getElementById('legend');
+const fab=document.getElementById('fab');
+const locbar=document.getElementById('locbar');
+
+function key(c,i,t){return 'db:'+c+':'+i+':'+t;}
+function load(k){try{return localStorage.getItem(k)||''}catch(e){return ''}}
+function save(k,v){storeSet(k,v);}
+function priceOf(c,i,ti,t){const my=Number(load(key(c,i,ti)));return my||t[2]||t[1];}
+
+function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+
+/* ключи смен теперь с точкой: db:shift:<точка>:<дата> */
+function dayArr(l,ds){try{return JSON.parse(localStorage.getItem('db:shift:'+l+':'+ds)||'[]')}catch(e){return []}}
+function saveDay(l,ds,arr){return storeSet('db:shift:'+l+':'+ds,JSON.stringify(arr));}
+
+function buildLocBar(){
+  locbar.innerHTML=LOCS.map(x=>`<button class="locb${x.k===loc?' on':''}" data-l="${x.k}">${x.l}</button>`).join('');
+  locbar.querySelectorAll('.locb').forEach(b=>b.onclick=()=>{loc=b.dataset.l;try{localStorage.setItem('db:loc',loc)}catch(e){}applyScheduledMaster();buildLocBar();buildMasterBar();render();});
+}
+function applyScheduledMaster(){const o=schedGet(today());const id=(o[loc]||[])[0];const m=id&&masterById(id);if(m&&!m.hidden)setCurMaster(id);}
+
+function setMode(m){
+  mode=m;
+  ['price','shift','orders','history','supplies','admin'].forEach(x=>{const b=document.getElementById('m-'+x);if(b)b.classList.toggle('on',m===x);});
+  legend.style.display=m==='price'?'flex':'none';
+  const hide=(m==='history'||m==='admin'||m==='orders'||m==='supplies');
+  search.style.display=hide?'none':'block';
+  pills.style.display=hide?'none':'flex';
+  locbar.style.display=(m==='shift'||m==='history'||m==='orders'||m==='supplies')?'flex':'none';
+  const mb=document.getElementById('masterbar');
+  if(mb)mb.style.display=(m==='shift'||m==='history'||m==='orders')?'flex':'none';
+  document.body.classList.toggle('shift',m==='shift');
+  document.body.classList.toggle('hist',m==='history');
+  buildLocBar();
+  buildMasterBar();
+  buildPills();
+  window.scrollTo(0,0);
+  render();
+}
+function scrollLog(){const el=document.getElementById('shiftlog');if(el)el.scrollIntoView({behavior:'smooth'});}
+
+function buildPills(){
+  const cats=["Все",...DATA.map(d=>d.cat)];
+  pills.innerHTML=cats.map(c=>
+    `<div class="pill${c===activeCat?' active':''}" data-c="${c}">${c==="Все"?"Всё":c.split(' ')[0]} ${c==="Все"?'':DATA.find(d=>d.cat===c).em}</div>`
+  ).join('');
+  pills.querySelectorAll('.pill').forEach(p=>p.onclick=()=>{activeCat=p.dataset.c;buildPills();render();});
+}
+
+function visibleItems(d,q){
+  return d.items.filter(it=>{if(!q)return true;return (it.name+' '+it.note).toLowerCase().includes(q);});
+}
+
+function render(){ if(mode==='shift')renderShift();else if(mode==='orders')renderOrders();else if(mode==='history')renderHistory();else if(mode==='supplies')renderSupplies();else if(mode==='admin')renderAdmin();else renderPrice(); }
+
+/* ===== Мастера ===== */
+function mastersArr(){try{return JSON.parse(localStorage.getItem('db:masters')||'[]')}catch(e){return[]}}
+function saveMasters(a){storeSet('db:masters',JSON.stringify(a));}
+let curMaster=(function(){try{return localStorage.getItem('db:curmaster')||''}catch(e){return ''}})();
+let onlyMine=false;
+function setCurMaster(id){curMaster=id;try{localStorage.setItem('db:curmaster',id)}catch(e){}}
+function masterById(id){return mastersArr().find(m=>m.id===id);}
+function masterName(id){const m=masterById(id);return m?m.name:'';}
+function avatarHTML(id,size){const m=masterById(id);const s=size||28;
+  if(m&&m.avatar)return `<img src="${m.avatar}" style="width:${s}px;height:${s}px;border-radius:50%;object-fit:cover;flex:0 0 auto">`;
+  const ch=m&&m.name?esc(m.name.trim()[0].toUpperCase()):'?';
+  return `<div style="width:${s}px;height:${s}px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:${Math.round(s*0.42)}px;flex:0 0 auto">${ch}</div>`;}
+function compressAvatar(file,cb){const rd=new FileReader();rd.onload=()=>{const img=new Image();img.onload=()=>{
+    const max=128;let w=img.width,h=img.height;const sq=Math.min(w,h);
+    const cv=document.createElement('canvas');cv.width=max;cv.height=max;
+    const sx=(w-sq)/2,sy=(h-sq)/2;
+    cv.getContext('2d').drawImage(img,sx,sy,sq,sq,0,0,max,max);
+    let out;try{out=cv.toDataURL('image/jpeg',0.7);}catch(e){out=rd.result;}cb(out);
+  };img.src=rd.result;};rd.readAsDataURL(file);}
+
+function buildMasterBar(){
+  const mb=document.getElementById('masterbar'); if(!mb)return;
+  const ms=mastersArr().filter(m=>!m.hidden);
+  if(!ms.length){mb.innerHTML=`<button class="locb" onclick="setMode('admin')" style="font-size:12.5px">＋ Добавить мастера (⚙️)</button>`;return;}
+  if(curMaster && !masterById(curMaster)){curMaster='';}
+  const cur=masterById(curMaster);
+  const badge=cur
+    ? `<button class="mbadge" onclick="openMasterPicker()">${avatarHTML(cur.id,26)}<span>${esc(cur.name)}</span><span style="opacity:.5">▾</span></button>`
+    : `<button class="mbadge" onclick="openMasterPicker()"><span style="opacity:.6">Выбрать мастера</span><span style="opacity:.5">▾</span></button>`;
+  const filt=`<button class="mfilt${onlyMine?' on':''}" onclick="toggleOnlyMine()">${onlyMine?'Только мои':'Все'}</button>`;
+  mb.innerHTML=badge+filt;
+}
+function toggleOnlyMine(){ if(!curMaster){openMasterPicker();return;} onlyMine=!onlyMine; buildMasterBar(); render(); }
+function openMasterPicker(){
+  const ms=mastersArr().filter(m=>!m.hidden);
+  const box=document.getElementById('mpicker-list');
+  box.innerHTML=ms.map(m=>`<button class="mpick-item${m.id===curMaster?' on':''}" onclick="pickMaster('${m.id}')">${avatarHTML(m.id,40)}<span>${esc(m.name)}</span></button>`).join('')
+    +`<button class="mpick-item" onclick="closeMasterPicker();setMode('admin')" style="color:var(--muted)"><div style="width:40px;height:40px;border-radius:50%;border:1.5px dashed var(--muted);display:flex;align-items:center;justify-content:center">＋</div><span>Управление мастерами</span></button>`;
+  document.getElementById('mpicker').classList.add('open');
+}
+function closeMasterPicker(){document.getElementById('mpicker').classList.remove('open');}
+function pickMaster(id){setCurMaster(id);closeMasterPicker();buildMasterBar();render();}
+
+/* ===== Расходники (список покупок) ===== */
+function suppliesArr(){try{return JSON.parse(localStorage.getItem('db:supplies')||'[]')}catch(e){return[]}}
+function saveSupplies(a){storeSet('db:supplies',JSON.stringify(a));}
+function locBadge(l){return l==='both'?'обе точки':locName(l);}
+function renderSupplies(){
+  main.innerHTML=`<div class="card" style="padding:12px;margin-bottom:12px">
+    <h3 style="margin:0 0 9px">🛒 Расходники — что купить</h3>
+    <input id="sup-text" class="fld" placeholder="Что купить (напр. клей Десмокол)" autocomplete="off" style="margin-bottom:9px">
+    <div style="font-size:12.5px;color:var(--muted);margin:0 2px 5px">Для какой мастерской:</div>
+    <div class="duechips" id="sup-locchips" style="margin-bottom:10px">
+      <button type="button" class="duec" data-sl="put">Путилково</button>
+      <button type="button" class="duec" data-sl="kor">Коровинка</button>
+      <button type="button" class="duec" data-sl="both">Обе</button>
+    </div>
+    <label class="photo-btn">📎 Прикрепить фото<input id="sup-media" type="file" accept="image/*" multiple style="display:none"></label>
+    <div id="sup-mediaprev" class="previews"></div>
+    <button class="btn primary" style="width:100%" onclick="addSupply()">＋ Добавить в список</button>
+  </div>
+  <div id="sup-body"></div>`;
+  supAddLoc=loc; highlightSupLoc(); renderSupMedia();
+  document.querySelectorAll('#sup-locchips .duec').forEach(b=>b.onclick=()=>{supAddLoc=b.dataset.sl;highlightSupLoc();});
+  document.getElementById('sup-text').addEventListener('keydown',e=>{if(e.key==='Enter')addSupply();});
+  document.getElementById('sup-media').addEventListener('change',e=>{
+    const files=Array.from(e.target.files||[]); e.target.value='';
+    files.forEach(f=>{if((f.type||'').indexOf('image')!==0)return;
+      const rd=new FileReader();
+      rd.onload=()=>{const img=new Image();img.onload=()=>{
+        const max=900; let w=img.width,h=img.height;
+        if(w>h&&w>max){h=Math.round(h*max/w);w=max;}else if(h>=w&&h>max){w=Math.round(w*max/h);h=max;}
+        const cv=document.createElement('canvas');cv.width=w;cv.height=h;
+        cv.getContext('2d').drawImage(img,0,0,w,h);
+        let out;try{out=cv.toDataURL('image/jpeg',0.6);}catch(err){out=rd.result;}
+        pendingSupPhotos.push(out);renderSupMedia();
+      };img.src=rd.result;};
+      rd.readAsDataURL(f);
+    });
+  });
+  updateSuppliesBody();
+}
+function renderSupMedia(){
+  const box=document.getElementById('sup-mediaprev'); if(!box)return;
+  box.innerHTML=pendingSupPhotos.map((src,i)=>`<div class="pvwrap"><img class="pv" src="${src}"><button type="button" class="pv-x" onclick="rmSupPhoto(${i})">✕</button></div>`).join('');
+}
+function rmSupPhoto(i){pendingSupPhotos.splice(i,1);renderSupMedia();}
+function highlightSupLoc(){document.querySelectorAll('#sup-locchips .duec').forEach(b=>b.classList.toggle('on',b.dataset.sl===supAddLoc));}
+function addSupply(){
+  const el=document.getElementById('sup-text'); const t=(el.value||'').trim(); if(!t){el.focus();return;}
+  const a=suppliesArr(); a.push({id:Date.now()+''+Math.floor(Math.random()*1000),text:t,loc:supAddLoc||loc,done:false,photos:pendingSupPhotos.slice()});
+  saveSupplies(a); el.value=''; pendingSupPhotos=[]; renderSupMedia(); toast('＋ В списке'); updateSuppliesBody();
+}
+function toggleSupply(id){const a=suppliesArr();const e=a.find(x=>x.id===id);if(e){e.done=!e.done;saveSupplies(a);updateSuppliesBody();}}
+function delSupply(id){saveSupplies(suppliesArr().filter(x=>x.id!==id));updateSuppliesBody();}
+function supRow(e){
+  const ph=Array.isArray(e.photos)?e.photos:[];
+  const thumbs=ph.length?`<div class="ephotos" style="margin-top:8px">${ph.map((src,i)=>`<img class="ephoto" src="${src}" onclick="viewSupPhoto('${e.id}',${i})" alt="">`).join('')}</div>`:'';
+  return `<div class="shiftlog" style="margin-top:6px;padding:10px 12px">
+    <div style="display:flex;align-items:center;gap:10px">
+    <button onclick="toggleSupply('${e.id}')" style="border:none;background:none;font-size:20px;cursor:pointer;padding:0;line-height:1;flex:0 0 auto">${e.done?'✅':'⬜'}</button>
+    <div style="flex:1;min-width:0;overflow-wrap:anywhere;${e.done?'text-decoration:line-through;color:var(--muted)':''}">${esc(e.text)} <span style="font-size:11px;color:var(--muted)">· ${locBadge(e.loc)}</span></div>
+    <button class="del" onclick="delSupply('${e.id}')">×</button>
+    </div>${thumbs}
+  </div>`;
+}
+function viewSupPhoto(id,idx){const e=suppliesArr().find(x=>x.id===id);if(!e)return;lbList=Array.isArray(e.photos)?e.photos:[];if(!lbList.length)return;lbIdx=idx||0;showLb();document.getElementById('lightbox').classList.add('open');}
+function updateSuppliesBody(){
+  const wrap=document.getElementById('sup-body'); if(!wrap)return;
+  const all=suppliesArr().filter(e=>e.loc===loc||e.loc==='both');
+  if(!all.length){wrap.innerHTML=`<div class="empty">Для точки «${locName(loc)}» список пуст.<br><span style="font-size:12px">Добавь сверху, что нужно купить.</span></div>`;return;}
+  const act=all.filter(e=>!e.done), done=all.filter(e=>e.done);
+  let out=`<div style="font-size:13px;color:var(--muted);margin:2px 2px 4px">Купить: <b>${act.length}</b></div>`;
+  out+=act.length?act.map(supRow).join(''):`<div style="color:var(--muted);font-size:12.5px;padding:4px 2px">Всё куплено 👍</div>`;
+  if(done.length)out+=`<details class="nx" style="margin-top:12px"><summary>✅ Куплено (${done.length})</summary><div style="margin-top:6px">${done.map(supRow).join('')}</div></details>`;
+  wrap.innerHTML=out;
+}
+
+function renderPrice(){
+  const q=search.value.trim().toLowerCase();
+  let html='',any=false;
+  DATA.forEach(d=>{
+    if(activeCat!=="Все"&&d.cat!==activeCat)return;
+    const items=visibleItems(d,q); if(!items.length)return; any=true;
+    html+=`<div class="cat-title"><span class="em">${d.em}</span>${d.cat}</div>`;
+    if(d.note)html+=`<div class="catnote">${d.note}</div>`;
+    items.forEach(it=>{
+      if(it.head){html+=`<div class="subhead">${it.head}</div>`;return;}
+      const idx=d.items.indexOf(it);
+      html+=`<div class="card"><h3>${it.name}</h3><details class="nx"><summary>Нюансы</summary><p class="note">${it.note}</p></details>`;
+      it.tiers.forEach((t,ti)=>{
+        const k=key(d.cat,idx,ti);
+        html+=`<div class="tier"><span class="tier-name">${t[0]}</span>
+          <span class="market">~${t[1].toLocaleString('ru')} ₽</span>
+          <input class="myprice" inputmode="numeric" placeholder="моя" value="${load(k)||t[2]||''}" data-k="${k}">
+          <span class="rub">₽</span></div>`;
+      });
+      html+=`</div>`;
+    });
+  });
+  if(!any)html=`<div class="empty">Ничего не найдено 🤷<br>Попробуй другое слово</div>`;
+  else html+=`<div class="tip">💡 <b>Как работать:</b> зелёное — средняя рыночная цена для ориентира. В белое поле впиши <b>свою цену</b>. Переключись на <b>«✅ Смена»</b>, чтобы отмечать выполненные услуги и считать выручку за день.
+    <div class="bar"><button class="btn" onclick="window.print()">🖨 Распечатать</button></div></div>`;
+  main.innerHTML=html;
+  main.querySelectorAll('.myprice').forEach(inp=>inp.oninput=()=>save(inp.dataset.k,inp.value));
+}
+
+function renderShift(){
+  const q=search.value.trim().toLowerCase();
+  let html='',any=false;
+  DATA.forEach(d=>{
+    if(activeCat!=="Все"&&d.cat!==activeCat)return;
+    const items=visibleItems(d,q); if(!items.length)return; any=true;
+    html+=`<div class="cat-title"><span class="em">${d.em}</span>${d.cat}</div>`;
+    items.forEach(it=>{
+      if(!it.tiers.length)return;
+      const idx=d.items.indexOf(it);
+      html+=`<div class="card"><h3>${it.name}</h3>`;
+      it.tiers.forEach((t,ti)=>{
+        const p=priceOf(d.cat,idx,ti,t);
+        html+=`<div class="tier"><span class="tier-name">${t[0]}</span>
+          <span class="price-use">${p.toLocaleString('ru')} ₽</span>
+          <button class="addbtn" data-c="${d.cat}" data-i="${idx}" data-t="${ti}">+</button></div>`;
+      });
+      html+=`</div>`;
+    });
+  });
+  if(!any)html=`<div class="empty">Ничего не найдено 🤷</div>`;
+  html+=`<div id="shiftlog"></div>`;
+  main.innerHTML=html;
+  main.querySelectorAll('.addbtn').forEach(b=>b.onclick=()=>openAdd(loc,today(),b.dataset.c,+b.dataset.i,+b.dataset.t));
+  updateShiftUI();
+}
+
+let toastT;
+function toast(msg){const el=document.getElementById('toast');if(!el)return;el.textContent=msg;el.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('show'),1400);}
+function esc(s){return (s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function afterEdit(){if(mode==='history')renderHistory();else if(mode==='orders')renderOrders();else updateShiftUI();}
+
+/* ===== форма заказа (добавить / редактировать) ===== */
+let pendingAdd=null, pendingEdit=null, pendingPhotos=[], pendingVideos=[], pendingSupPhotos=[], modalMaster='';
+function renderModalMaster(){
+  let ms=mastersArr().filter(m=>!m.hidden), lbl=document.getElementById('m-master-lbl'), box=document.getElementById('m-master');
+  if(!box)return;
+  if(modalMaster&&!ms.some(m=>m.id===modalMaster)){const am=masterById(modalMaster);if(am)ms=ms.concat([am]);}
+  if(!ms.length){lbl.style.display='none';box.style.display='none';return;}
+  lbl.style.display='block';box.style.display='flex';
+  box.innerHTML=ms.map(m=>`<button type="button" class="duec${m.id===modalMaster?' on':''}" onclick="setModalMaster('${m.id}')">${esc(m.name)}</button>`).join('')
+    +`<button type="button" class="duec${!modalMaster?' on':''}" onclick="setModalMaster('')">— без мастера</button>`;
+}
+function setModalMaster(id){modalMaster=id;renderModalMaster();}
+function photosOf(e){if(Array.isArray(e.photos))return e.photos;return e.photo?[e.photo]:[];}
+function videosOf(e){return Array.isArray(e.videos)?e.videos:[];}
+function renderMedia(){
+  const box=document.getElementById('m-mediaprev'); if(!box)return;
+  const ph=pendingPhotos.map((src,i)=>`<div class="pvwrap"><img class="pv" src="${src}"><button type="button" class="pv-x" onclick="rmPhoto(${i})">✕</button></div>`).join('');
+  const vd=pendingVideos.map((src,i)=>`<div class="pvwrap"><video class="pv" src="${src}#t=0.1" muted playsinline preload="metadata"></video><span class="evid-play" style="font-size:15px">▶</span><button type="button" class="pv-x" onclick="rmVideo(${i})">✕</button></div>`).join('');
+  box.innerHTML=ph+vd;
+}
+function rmPhoto(i){pendingPhotos.splice(i,1);renderMedia();}
+function rmVideo(i){pendingVideos.splice(i,1);renderMedia();}
+function openAdd(l,ds,cat,idx,ti){
+  const d=DATA.find(x=>x.cat===cat); if(!d)return; const it=d.items[idx]; const t=it.tiers[ti];
+  const price=priceOf(cat,idx,ti,t);
+  pendingAdd={loc:l,ds,price,name:it.name,tier:t[0]}; pendingEdit=null; pendingPhotos=[]; pendingVideos=[];
+  document.getElementById('m-title').textContent=it.name+' — '+t[0]+' · '+locName(l);
+  document.getElementById('o-price').value=price;
+  document.getElementById('m-name').value='';
+  setPhoneField('+7 ');
+  document.getElementById('m-comment').value='';
+  document.getElementById('m-due').value='';
+  document.getElementById('m-issued').value='';
+  modalMaster=curMaster||''; renderModalMaster();
+  highlightDue();
+  document.getElementById('m-media').value='';
+  renderMedia();
+  document.getElementById('modal').classList.add('open');
+}
+function openEdit(l,ds,id){
+  const e=dayArr(l,ds).find(x=>x.id===id); if(!e)return;
+  pendingEdit={loc:l,ds,id}; pendingAdd=null; pendingPhotos=photosOf(e).slice(); pendingVideos=videosOf(e).slice();
+  document.getElementById('m-title').textContent='✎ '+e.name+' — '+e.tier+' · '+locName(l);
+  document.getElementById('o-price').value=e.price;
+  document.getElementById('m-name').value=e.client||'';
+  setPhoneField(e.phone||'+7 ');
+  document.getElementById('m-comment').value=e.comment||'';
+  document.getElementById('m-due').value=e.due||'';
+  document.getElementById('m-issued').value=e.issued||'';
+  modalMaster=e.master||''; renderModalMaster();
+  highlightDue();
+  document.getElementById('m-media').value='';
+  renderMedia();
+  document.getElementById('modal').classList.add('open');
+}
+function closeModal(){document.getElementById('modal').classList.remove('open');pendingAdd=null;pendingEdit=null;pendingPhotos=[];pendingVideos=[];}
+function confirmAdd(){
+  const client=document.getElementById('m-name').value.trim();
+  let phone=document.getElementById('m-phone').value.trim();
+  if(phone.replace(/\D/g,'').length<=1)phone='';
+  const comment=document.getElementById('m-comment').value.trim();
+  const due=document.getElementById('m-due').value;
+  const issued=document.getElementById('m-issued').value;
+  const pInput=parseInt((document.getElementById('o-price').value||'').replace(/\D/g,''),10);
+  if(pendingEdit){
+    const l=pendingEdit.loc, ds=pendingEdit.ds, id=pendingEdit.id; const arr=dayArr(l,ds); const e=arr.find(x=>x.id===id);
+    if(e){e.client=client;e.phone=phone;e.comment=comment;e.due=due;e.issued=issued;e.master=modalMaster;e.photos=pendingPhotos.slice();e.videos=pendingVideos.slice();delete e.photo;if(pInput>0)e.price=pInput;}
+    const ok=saveDay(l,ds,arr); toast(ok?'✓ Изменено':'⚠ Сохранено на сервере (локально не поместилось)'); closeModal(); afterEdit(); return;
+  }
+  if(!pendingAdd)return;
+  const l=pendingAdd.loc, ds=pendingAdd.ds, name=pendingAdd.name, tier=pendingAdd.tier;
+  const price=(pInput>0?pInput:pendingAdd.price);
+  const arr=dayArr(l,ds);
+  arr.push({id:Date.now()+''+Math.floor(Math.random()*1000),name:name,tier:tier,price:price,pay:'unpaid',status:'work',
+    client:client,phone:phone,comment:comment,due:due,issued:issued,master:modalMaster,photos:pendingPhotos.slice(),videos:pendingVideos.slice()});
+  const ok=saveDay(l,ds,arr);
+  toast(ok?('✓ '+tier+' · '+price.toLocaleString('ru')+' ₽'):'⚠ Сохранено на сервере (локально не поместилось)');
+  closeModal();
+  afterEdit();
+}
+function digitsOf(s){let d=(s||'').replace(/\D/g,'');if(d[0]==='8')d='7'+d.slice(1);if(d&&d[0]!=='7')d='7'+d;return d.slice(0,11);}
+function maskPhone(d){if(!d)return '';let r='+7';if(d.length>1)r+=' ('+d.slice(1,4);if(d.length>=4)r+=') '+d.slice(4,7);if(d.length>=7)r+='-'+d.slice(7,9);if(d.length>=9)r+='-'+d.slice(9,11);return r;}
+let prevDigits='';
+function setPhoneField(v){const el=document.getElementById('m-phone');const d=digitsOf(v);el.value=maskPhone(d);prevDigits=d;}
+function clearPhone(){setPhoneField('+7 ');document.getElementById('m-phone').focus();}
+function setDue(days){const d=new Date();d.setDate(d.getDate()+days);document.getElementById('m-due').value=dstr(d.getFullYear(),d.getMonth(),d.getDate());highlightDue();}
+function clearDue(){document.getElementById('m-due').value='';highlightDue();}
+function setIssued(){const d=new Date();document.getElementById('m-issued').value=dstr(d.getFullYear(),d.getMonth(),d.getDate());}
+function clearIssued(){document.getElementById('m-issued').value='';}
+function warrantyEnd(ds){if(!ds)return '';const p=ds.split('-').map(Number);const d=new Date(p[0],p[1]-1+1,p[2]);return dstr(d.getFullYear(),d.getMonth(),d.getDate());}
+function highlightDue(){
+  const due=document.getElementById('m-due').value;
+  document.querySelectorAll('.duechips .duec').forEach(b=>b.classList.remove('on'));
+  if(!due)return;
+  document.querySelectorAll('.duechips .duec[data-days]').forEach(b=>{
+    const d=new Date();d.setDate(d.getDate()+(+b.dataset.days));
+    if(dstr(d.getFullYear(),d.getMonth(),d.getDate())===due)b.classList.add('on');
+  });
+}
+document.getElementById('m-phone').addEventListener('input',e=>{
+  let d=digitsOf(e.target.value);
+  const del=e.inputType&&e.inputType.indexOf('delete')===0;
+  if(del&&d.length===prevDigits.length&&d.length>0)d=d.slice(0,-1);
+  prevDigits=d;
+  e.target.value=maskPhone(d);
+});
+let lbList=[],lbIdx=0;
+function viewPhoto(l,ds,id,idx){const e=dayArr(l,ds).find(x=>x.id===id);if(!e)return;lbList=photosOf(e);if(!lbList.length)return;lbIdx=idx||0;showLb();document.getElementById('lightbox').classList.add('open');}
+function showLb(){const im=document.getElementById('lb-img');im.style.transform='';im.style.opacity='';im.src=lbList[lbIdx]||'';
+  const multi=lbList.length>1;const p=document.getElementById('lb-prev'),n=document.getElementById('lb-next'),c=document.getElementById('lb-count');
+  if(p)p.style.display=multi?'block':'none';if(n)n.style.display=multi?'block':'none';
+  if(c)c.textContent=multi?`${lbIdx+1} / ${lbList.length}`:'';}
+function lbNav(d){if(lbList.length<2)return;lbIdx=(lbIdx+d+lbList.length)%lbList.length;showLb();}
+function closeLightbox(){document.getElementById('lightbox').classList.remove('open');const im=document.getElementById('lb-img');im.style.transform='';im.style.opacity='';}
+(function(){
+  const img=document.getElementById('lb-img'); let sx=0,sy=0,dx=0,dy=0,drag=false,horiz=null;
+  img.addEventListener('touchstart',e=>{if(e.touches.length!==1)return;sx=e.touches[0].clientX;sy=e.touches[0].clientY;dx=0;dy=0;drag=true;horiz=null;},{passive:true});
+  img.addEventListener('touchmove',e=>{if(!drag)return;dx=e.touches[0].clientX-sx;dy=e.touches[0].clientY-sy;
+    if(horiz===null&&(Math.abs(dx)>10||Math.abs(dy)>10))horiz=Math.abs(dx)>Math.abs(dy);
+    if(horiz){img.style.transform='translateX('+dx+'px)';}
+    else if(dy>0){img.style.transform='translateY('+dy+'px)';img.style.opacity=String(Math.max(.3,1-dy/400));}
+  },{passive:true});
+  img.addEventListener('touchend',()=>{if(!drag)return;drag=false;
+    if(horiz){if(dx<-50)lbNav(1);else if(dx>50)lbNav(-1);else img.style.transform='';}
+    else{if(dy>70)closeLightbox();else{img.style.transform='';img.style.opacity='';}}
+  });
+})();
+document.getElementById('m-due').addEventListener('change',highlightDue);
+document.getElementById('m-media').addEventListener('change',e=>{
+  const files=Array.from(e.target.files||[]); if(!files.length)return;
+  files.forEach(f=>{
+    if((f.type||'').indexOf('video')===0){
+      if(f.size>25*1024*1024)toast('⚠ Видео '+Math.round(f.size/1048576)+' МБ — большое, лучше короче');
+      const rd=new FileReader();
+      rd.onload=()=>{pendingVideos.push(rd.result);renderMedia();};
+      rd.readAsDataURL(f);
+    } else {
+      const rd=new FileReader();
+      rd.onload=()=>{const img=new Image();img.onload=()=>{
+        const max=900; let w=img.width,h=img.height;
+        if(w>h&&w>max){h=Math.round(h*max/w);w=max;}else if(h>=w&&h>max){w=Math.round(w*max/h);h=max;}
+        const cv=document.createElement('canvas');cv.width=w;cv.height=h;
+        cv.getContext('2d').drawImage(img,0,0,w,h);
+        let out;try{out=cv.toDataURL('image/jpeg',0.6);}catch(err){out=rd.result;}
+        pendingPhotos.push(out);renderMedia();
+      };img.src=rd.result;};
+      rd.readAsDataURL(f);
+    }
+  });
+  e.target.value='';
+});
+
+function mediaHTML(l,ds,e){
+  const ph=photosOf(e), vd=videosOf(e); if(!ph.length&&!vd.length)return '';
+  let h='<div class="ephotos">';
+  h+=ph.map((src,i)=>`<img class="ephoto" src="${src}" onclick="viewPhoto('${l}','${ds}','${e.id}',${i})" alt="">`).join('');
+  h+=vd.map((src,i)=>`<div class="evid" onclick="viewVideo('${l}','${ds}','${e.id}',${i})"><video src="${src}#t=0.1" preload="metadata" muted playsinline></video><span class="evid-play">▶</span></div>`).join('');
+  return h+'</div>';
+}
+function viewVideo(l,ds,id,idx){const e=dayArr(l,ds).find(x=>x.id===id);if(!e)return;const vs=videosOf(e);if(!vs[idx])return;const v=document.getElementById('vbox-v');v.src=vs[idx];document.getElementById('vbox').classList.add('open');try{v.play&&v.play().catch(()=>{});}catch(e){}}
+function closeVbox(){const v=document.getElementById('vbox-v');try{v.pause();}catch(e){}v.removeAttribute('src');try{v.load&&v.load();}catch(e){}document.getElementById('vbox').classList.remove('open');}
+function entryRow(l,ds,e){
+  const P=PAYS[e.pay]; const S=STATUS[e.status||'work']||STATUS.work;
+  const photo=mediaHTML(l,ds,e);
+  let meta='';
+  if(e.client||e.phone){
+    meta+=`<div class="emeta">${esc(e.client)}${e.client&&e.phone?' · ':''}${e.phone?`<a href="tel:${esc(e.phone)}">${esc(e.phone)}</a>`:''}</div>`;
+  }
+  if(e.comment)meta+=`<div class="emeta">💬 ${esc(e.comment)}</div>`;
+  if(e.due){const over=e.due<today()&&(e.status||'work')!=='ready';meta+=`<div class="emeta" style="${over?'color:#c0392b;font-weight:600':''}">📅 до ${fmtDate(e.due)}${over?' · просрочен':''}</div>`;}
+  if(e.issued)meta+=`<div class="emeta">🛡 Выдан ${fmtDate(e.issued)} · гарантия до ${fmtDate(warrantyEnd(e.issued))}</div>`;
+  if(e.master&&masterById(e.master))meta+=`<div class="emeta mstat">${avatarHTML(e.master,18)}<span>${esc(masterName(e.master))}</span></div>`;
+  return `<div class="logrow">${photo}
+    <div class="ebody">
+      <div class="etop"><span class="ename">${e.name}</span><span class="lp">${e.price.toLocaleString('ru')} ₽</span></div>
+      <div class="etier">${e.tier}</div>
+      ${meta}
+      <div class="eactions">
+        <button class="paytg" style="color:${S.c};background:${S.bg}" onclick="cycleStatus('${l}','${ds}','${e.id}')">${S.l}</button>
+        <button class="paytg" style="color:${P.c};background:${P.bg}" onclick="cyclePay('${l}','${ds}','${e.id}')">${P.l}</button>
+        <button class="edit" onclick="openEdit('${l}','${ds}','${e.id}')">✎</button>
+        <button class="del" onclick="delEntry('${l}','${ds}','${e.id}')">×</button>
+      </div>
+    </div></div>`;
+}
+function cyclePay(l,ds,id){const arr=dayArr(l,ds);const e=arr.find(x=>x.id===id);if(!e)return;e.pay=PAYORDER[(PAYORDER.indexOf(e.pay)+1)%PAYORDER.length];saveDay(l,ds,arr);afterEdit();}
+function cycleStatus(l,ds,id){const arr=dayArr(l,ds);const e=arr.find(x=>x.id===id);if(!e)return;const cur=e.status||'work';e.status=STATUSORDER[(STATUSORDER.indexOf(cur)+1)%STATUSORDER.length];saveDay(l,ds,arr);afterEdit();}
+function delEntry(l,ds,id){saveDay(l,ds,dayArr(l,ds).filter(x=>x.id!==id));afterEdit();}
+function endShift(){const d=new Date();calY=d.getFullYear();calM=d.getMonth();selDate=today();setMode('history');toast('✓ Смена сохранена в истории');}
+
+function fmtDate(ds){const p=ds.split('-');return p[2]+'.'+p[1]+'.'+p[0];}
+function sums(arr){let cash=0,card=0,transfer=0,unpaid=0;arr.forEach(e=>{if((e.status||'work')==='cancel')return;if(e.pay==='cash')cash+=e.price;else if(e.pay==='card')card+=e.price;else if(e.pay==='transfer')transfer+=e.price;else unpaid+=e.price;});return {cash,card,transfer,unpaid,received:cash+card+transfer,total:cash+card+transfer+unpaid};}
+function masterSums(arr){const by={};arr.forEach(e=>{if((e.status||'work')==='cancel')return;const id=e.master||'';by[id]=(by[id]||0)+e.price;});return by;}
+function masterBreakdownHTML(arr){
+  if(!mastersArr().length||onlyMine)return '';
+  const by=masterSums(arr);const ids=Object.keys(by);if(ids.length<=1&&!(ids.length===1&&ids[0]))return '';
+  const rows=ids.sort((a,b)=>by[b]-by[a]).map(id=>{const named=id&&masterById(id);const nm=named?masterName(id):'Без мастера';
+    return `<div class="totrow"><span class="mstat" style="gap:6px">${named?avatarHTML(id,18):''}${esc(nm)}</span><span style="color:var(--green)">ЗП ${Math.round(by[id]*RATE).toLocaleString('ru')} ₽ <span style="color:var(--muted);font-weight:400">(${by[id].toLocaleString('ru')})</span></span></div>`;}).join('');
+  return `<div class="loc-head" style="color:var(--muted);margin-top:8px">ЗП по мастерам</div>`+rows;
+}
+function mineFilter(arr){return (onlyMine&&curMaster)?arr.filter(e=>(e.master||'')===curMaster):arr;}
+
+function updateShiftUI(){
+  const el=document.getElementById('shiftlog'); if(!el)return;
+  const fullArr=dayArr(loc,today());
+  const arr=mineFilter(fullArr);
+  const s=sums(arr);
+  const act=arr.filter(e=>{const st=e.status||'work';return st!=='ready'&&st!=='cancel';});
+  const done=arr.filter(e=>(e.status||'work')==='ready');
+  const canc=arr.filter(e=>(e.status||'work')==='cancel');
+  let rows='';
+  if(arr.length){
+    rows+=act.length?act.map(e=>entryRow(loc,today(),e)).join(''):`<div style="color:var(--muted);font-size:12.5px;padding:4px 0">Нет заказов в работе.</div>`;
+    if(done.length)rows+=`<div class="loc-head" style="color:var(--muted)">✅ Готово (${done.length})</div>`+done.map(e=>entryRow(loc,today(),e)).join('');
+    if(canc.length)rows+=`<div class="loc-head" style="color:var(--muted)">❌ Отменённые (${canc.length})</div>`+canc.map(e=>entryRow(loc,today(),e)).join('');
+  } else {
+    rows=`<div style="color:var(--muted);font-size:13px;padding:6px 0">Пока пусто. Жми «+» у выполненной услуги.</div>`;
+  }
+  el.innerHTML=`<div class="shiftlog">
+    <h3 style="font-size:20px"><b>${fmtDate(today())}</b> <small>${locName(loc)} · ${arr.length} шт.</small></h3>
+    ${rows}
+    <div class="totals">
+      <div class="totrow"><span class="g">Наличные</span><span class="g">${s.cash.toLocaleString('ru')} ₽</span></div>
+      <div class="totrow"><span class="b">Перевод</span><span class="b">${s.transfer.toLocaleString('ru')} ₽</span></div>
+      <div class="totrow"><span style="color:#6a4ea3">Картой</span><span style="color:#6a4ea3">${s.card.toLocaleString('ru')} ₽</span></div>
+      <div class="totrow"><span class="r">Не оплачено</span><span class="r">${s.unpaid.toLocaleString('ru')} ₽</span></div>
+      <div class="totrow"><span>Заказов на сумму</span><span>${s.total.toLocaleString('ru')} ₽</span></div>
+      <div class="totrow big"><span>Получено</span><span>${s.received.toLocaleString('ru')} ₽</span></div>
+      <div class="totrow big" style="color:var(--green)"><span>ЗП (40%)</span><span>${Math.round(s.total*RATE).toLocaleString('ru')} ₽</span></div>
+      ${masterBreakdownHTML(fullArr)}
+    </div>
+    <div class="bar"><button class="btn" onclick="window.print()">🖨 Распечатать</button><button class="btn" onclick="endShift()">📅 Открыть в истории</button></div>
+  </div>`;
+  if(fab)fab.innerHTML=`🧾 ${arr.length} · ${s.received.toLocaleString('ru')} ₽ ⌄`;
+}
+
+/* ===== История / календарь ===== */
+const MON=["Январь","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"];
+let calY,calM,selDate=null;
+function initCal(){const d=new Date();calY=d.getFullYear();calM=d.getMonth();}
+function dstr(y,m,day){return y+'-'+String(m+1).padStart(2,'0')+'-'+String(day).padStart(2,'0');}
+function dayReceivedAll(ds){let s=0;LOCS.forEach(x=>{dayArr(x.k,ds).forEach(e=>{if((e.status||'work')==='cancel')return;if(e.pay!=='unpaid')s+=e.price});});return s;}
+function changeMonth(delta){calM+=delta;if(calM<0){calM=11;calY--}if(calM>11){calM=0;calY++}selDate=null;renderHistory();}
+function selectDay(ds){selDate=ds;renderHistory();const el=document.getElementById('daydetail');if(el)el.scrollIntoView({behavior:'smooth'});}
+
+let osQuery='';
+function searchOrdersHTML(digits){
+  const res=[];
+  try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k||k.indexOf('db:shift:')!==0)continue;
+    const rest=k.slice(9);const sep=rest.indexOf(':');if(sep<0)continue;const l=rest.slice(0,sep),ds=rest.slice(sep+1);
+    let arr=[];try{arr=JSON.parse(localStorage.getItem(k)||'[]')}catch(e){}
+    arr.forEach(e=>{const pd=(e.phone||'').replace(/\D/g,'');if(pd&&pd.indexOf(digits)>=0)res.push({l:l,ds:ds,e:e});});
+  }}catch(e){}
+  res.sort((a,b)=>a.ds<b.ds?1:-1);
+  if(!res.length)return `<div class="empty">Заказов с такими цифрами не найдено</div>`;
+  let out=`<div style="font-size:12.5px;color:var(--muted);margin:2px 2px 8px">Найдено: ${res.length}</div>`;
+  res.forEach(m=>{out+=`<div style="font-size:12px;color:var(--muted);margin:10px 2px 3px">📅 ${fmtDate(m.ds)} · ${locName(m.l)}</div><div class="shiftlog" style="margin-top:0;padding:10px 12px">${entryRow(m.l,m.ds,m.e)}</div>`;});
+  return out;
+}
+/* ===== График работы ===== */
+let histMode='money';
+const SCHED_T='#1D9E75',SCHED_TX='#0F6E56',SCHED_A='#BA7517',SCHED_AX='#854F0B';
+function schedGet(ds){try{const o=JSON.parse(localStorage.getItem('db:sched:'+ds)||'{}');return{put:o.put||[],kor:o.kor||[],off:!!o.off};}catch(e){return{put:[],kor:[],off:false};}}
+function schedSet(ds,o){storeSet('db:sched:'+ds,JSON.stringify(o));}
+function schedToggle(ds,lk,id){const o=schedGet(ds);const other=lk==='put'?'kor':'put';
+  if(o[lk].indexOf(id)>=0){o[lk]=[];}else{o[lk]=[id];const j=o[other].indexOf(id);if(j>=0)o[other].splice(j,1);}
+  o.off=false;schedSet(ds,o);renderSchedDay();updateHistoryBody();}
+function schedOff(ds){const o=schedGet(ds);o.off=!o.off;if(o.off){o.put=[];o.kor=[];}schedSet(ds,o);renderSchedDay();updateHistoryBody();}
+function schedDayMasters(ds){const o=schedGet(ds);const set=[];o.put.concat(o.kor).forEach(id=>{if(set.indexOf(id)<0)set.push(id);});return set;}
+function schedChip(id,col){const m=masterById(id);if(!m)return '';
+  if(m.avatar)return `<img src="${m.avatar}" style="width:15px;height:15px;border-radius:50%;object-fit:cover;border:1.5px solid ${col}">`;
+  const ch=esc((m.name||'?').trim()[0].toUpperCase());
+  return `<span style="width:15px;height:15px;border-radius:50%;background:${col};color:#fff;font-size:9px;display:inline-flex;align-items:center;justify-content:center">${ch}</span>`;}
+function setHistMode(m){histMode=m;const a=document.getElementById('htog-money'),b=document.getElementById('htog-sched');if(a)a.classList.toggle('on',m==='money');if(b)b.classList.toggle('on',m==='sched');const si=document.getElementById('osearch');if(si)si.style.display=m==='sched'?'none':'block';selDate=null;updateHistoryBody();}
+
+function updateHistoryBody(){
+  const wrap=document.getElementById('hbody'); if(!wrap)return;
+  const digits=(osQuery||'').replace(/\D/g,'');
+  if(digits&&histMode==='money'){wrap.innerHTML=searchOrdersHTML(digits);return;}
+  const dim=new Date(calY,calM+1,0).getDate();
+  const first=(new Date(calY,calM,1).getDay()+6)%7;
+  const sched=histMode==='sched';
+  let monthTotal=0,cells='';
+  for(let i=0;i<first;i++)cells+=`<div class="dcell empty"></div>`;
+  for(let day=1;day<=dim;day++){
+    const ds=dstr(calY,calM,day);
+    const sun=new Date(calY,calM,day).getDay()===0;
+    const sel=ds===selDate;
+    const isToday=ds===today();
+    let body;
+    if(sched){
+      const o=schedGet(ds);
+      body=o.off?`<div class="schoff">вых</div>`:`<div class="dsched">${o.put.map(id=>schedChip(id,SCHED_T)).join('')}${o.kor.map(id=>schedChip(id,SCHED_A)).join('')}</div>`;
+    } else {
+      const rec=dayReceivedAll(ds); monthTotal+=rec;
+      body=`<div class="dsum${rec>0?' has':''}">${rec?rec.toLocaleString('ru'):''}</div>`;
+    }
+    cells+=`<div class="dcell${sel?' sel':''}${isToday?' today':''}" onclick="selectDay('${ds}')"><div class="dnum${sun?' sun':''}">${day}</div>${body}</div>`;
+  }
+  let foot;
+  if(sched){
+    const by={};for(let d=1;d<=dim;d++){schedDayMasters(dstr(calY,calM,d)).forEach(id=>{by[id]=(by[id]||0)+1;});}
+    const ids=Object.keys(by).filter(id=>masterById(id)).sort((a,b)=>by[b]-by[a]);
+    const rows=ids.length?ids.map(id=>`<div class="totrow"><span class="mstat" style="gap:6px">${avatarHTML(id,18)}${esc(masterName(id))}</span><span style="font-weight:600">${by[id]} ${smen(by[id])}</span></div>`).join(''):`<div style="font-size:12.5px;color:var(--muted);padding:4px 2px">Тапни день и отметь, кто работает.</div>`;
+    foot=`<div class="loc-head" style="color:var(--muted);margin-top:14px">Смен за ${MON[calM].toLowerCase()}</div>${rows}`;
+  } else {
+    foot=`<div style="font-size:12px;color:var(--muted);text-align:center;margin-top:8px">за месяц (обе точки): ${monthTotal.toLocaleString('ru')} ₽ · ЗП ${Math.round(monthTotal*RATE).toLocaleString('ru')} ₽</div>`;
+  }
+  wrap.innerHTML=`<div class="calhead"><button class="navb" onclick="changeMonth(-1)">‹</button><div class="caltitle">${MON[calM]} ${calY}</div><button class="navb" onclick="changeMonth(1)">›</button></div><div class="wdays">${["Пн","Вт","Ср","Чт","Пт","Сб","Вс"].map(w=>`<span>${w}</span>`).join('')}</div><div class="cal">${cells}</div>${foot}<div id="daydetail"></div>`;
+  if(selDate){ if(sched)renderSchedDay(); else renderDayDetail(); }
+}
+function renderSchedDay(){
+  const el=document.getElementById('daydetail'); if(!el)return;
+  const ds=selDate; const o=schedGet(ds); const ms=mastersArr().filter(m=>!m.hidden);
+  const p=ds.split('-');
+  const chip=(lk,id)=>{const on=o[lk].indexOf(id)>=0;const col=lk==='put'?SCHED_T:SCHED_A;
+    return `<button class="schchip" style="${on?`border-color:${col};background:${col}22;color:${lk==='put'?SCHED_TX:SCHED_AX}`:''}" onclick="schedToggle('${ds}','${lk}','${id}')">${avatarHTML(id,20)}<span>${esc(masterName(id))}</span></button>`;};
+  const sec=(lk,title,col)=>`<div style="font-size:12px;color:${col};margin:10px 2px 6px">${title}</div><div class="schrow">${ms.length?ms.map(m=>chip(lk,m.id)).join(''):'<span style="font-size:12px;color:var(--muted)">Нет мастеров — добавь в ⚙️</span>'}</div>`;
+  el.innerHTML=`<div class="shiftlog"><h3><b>${+p[2]} ${MON[+p[1]-1].toLowerCase()} ${p[0]}</b></h3>
+    ${o.off?'<div style="color:var(--muted);font-size:13px;padding:8px 0">🛌 Выходной день</div>':sec('put','📍 Путилково',SCHED_TX)+sec('kor','📍 Коровинка',SCHED_AX)}
+    <div style="margin-top:14px;padding-top:10px;border-top:1px solid var(--line)"><button class="btn" onclick="schedOff('${ds}')">${o.off?'↩ Убрать выходной':'🛌 Отметить день выходным'}</button></div>
+  </div>`;
+}
+function smen(n){const a=Math.abs(n)%100,b=a%10;if(a>10&&a<20)return 'смен';if(b>1&&b<5)return 'смены';if(b===1)return 'смена';return 'смен';}
+function renderHistory(){
+  main.innerHTML=`<div class="histtog"><button id="htog-money" class="htog${histMode==='money'?' on':''}" onclick="setHistMode('money')">💰 Деньги</button><button id="htog-sched" class="htog${histMode==='sched'?' on':''}" onclick="setHistMode('sched')">📅 График</button></div>
+  <input class="search" id="osearch" placeholder="🔎 Поиск по телефону клиента (цифры)" value="${esc(osQuery)}" inputmode="numeric" autocomplete="off" style="margin-bottom:12px${histMode==='sched'?';display:none':''}"><div id="hbody"></div>`;
+  const si=document.getElementById('osearch');
+  si.oninput=()=>{osQuery=si.value;updateHistoryBody();};
+  updateHistoryBody();
+}
+
+/* ===== Заказы (общий список по обеим точкам) ===== */
+let ordQuery='';
+function collectOrders(){
+  const res=[];
+  try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k||k.indexOf('db:shift:')!==0)continue;
+    const rest=k.slice(9);const sep=rest.indexOf(':');if(sep<0)continue;const l=rest.slice(0,sep),ds=rest.slice(sep+1);
+    let arr=[];try{arr=JSON.parse(localStorage.getItem(k)||'[]')}catch(e){}
+    arr.forEach(e=>{if(e.client||e.phone||e.due||e.comment||photosOf(e).length||videosOf(e).length)res.push({l:l,ds:ds,e:e});});
+  }}catch(e){}
+  return res;
+}
+function orderCard(m){
+  const l=m.l,ds=m.ds,e=m.e;
+  const P=PAYS[e.pay], S=STATUS[e.status||'work']||STATUS.work;
+  const over=e.due&&e.due<today()&&(e.status||'work')!=='ready';
+  const dueTxt=e.due?`до ${fmtDate(e.due)}${over?' · просрочен':''}`:'';
+  const cli=esc(e.client||'')||esc(e.phone||'');
+  const sub=[]; if(cli)sub.push(cli); if(dueTxt)sub.push(dueTxt);
+  const photo=mediaHTML(l,ds,e);
+  let meta='';
+  if(e.phone)meta+=`<div class="emeta"><a href="tel:${esc(e.phone)}">${esc(e.phone)}</a></div>`;
+  if(e.comment)meta+=`<div class="emeta">💬 ${esc(e.comment)}</div>`;
+  if(e.issued)meta+=`<div class="emeta">🛡 Выдан ${fmtDate(e.issued)} · гарантия до ${fmtDate(warrantyEnd(e.issued))}</div>`;
+  if(e.master&&masterById(e.master))meta+=`<div class="emeta mstat">${avatarHTML(e.master,18)}<span>${esc(masterName(e.master))}</span></div>`;
+  meta+=`<div class="emeta" style="opacity:.7">Принят ${fmtDate(ds)}</div>`;
+  return `<div class="ocard" data-l="${l}" data-ds="${ds}" data-id="${e.id}">
+    <div class="ocard-h">
+      <span class="oc-arrow">⌄</span>
+      <div class="oc-sum">
+        <div class="oc-top"><span class="oc-name">${e.name}</span><span class="lp">${e.price.toLocaleString('ru')} ₽</span></div>
+        ${sub.length?`<div class="oc-sub"${over?' style="color:#c0392b;font-weight:600"':''}>${sub.join(' · ')}</div>`:''}
+      </div>
+    </div>
+    <div class="ocard-b">
+      <div class="etier">${e.tier}</div>
+      ${photo}${meta}
+      <div class="eactions">
+        <button class="paytg" style="color:${S.c};background:${S.bg}" onclick="cycleStatus('${l}','${ds}','${e.id}')">${S.l}</button>
+        <button class="paytg" style="color:${P.c};background:${P.bg}" onclick="cyclePay('${l}','${ds}','${e.id}')">${P.l}</button>
+        <button class="edit" onclick="openEdit('${l}','${ds}','${e.id}')">✎</button>
+        <button class="del" onclick="delEntry('${l}','${ds}','${e.id}')">×</button>
+      </div>
+    </div>
+  </div>`;
+}
+function ordRows(rows){return rows.map(orderCard).join('');}
+function toggleOCard(card){if(card)card.classList.toggle('collapsed');}
+function bindOCardSwipe(){
+  document.querySelectorAll('#obody .ocard').forEach(card=>{
+    const h=card.querySelector('.ocard-h'); if(!h)return;
+    let sy=0,sx=0,moved=false,on=false;
+    h.addEventListener('touchstart',e=>{if(e.touches.length!==1){on=false;return;}const t=e.touches[0];sy=t.clientY;sx=t.clientX;moved=false;on=true;},{passive:true});
+    h.addEventListener('touchmove',e=>{if(!on)return;const t=e.touches[0];const dy=t.clientY-sy,dx=t.clientX-sx;if(Math.abs(dy)>6||Math.abs(dx)>6)moved=true;},{passive:true});
+    h.addEventListener('touchend',e=>{
+      if(!on)return;on=false;
+      const t=e.changedTouches&&e.changedTouches[0];if(!t)return;
+      const dy=t.clientY-sy, dx=t.clientX-sx;
+      if(Math.abs(dx)>Math.abs(dy))return;      /* горизонталь — игнор */
+      if(dy>30){card.classList.add('collapsed');moved=true;}
+      else if(dy<-30){card.classList.remove('collapsed');moved=true;}
+    },{passive:true});
+    /* тап по шапке тоже сворачивает — но не после свайпа */
+    h.addEventListener('click',()=>{if(!moved)toggleOCard(card);});
+  });
+}
+function renderOrders(){
+  main.innerHTML=`<input class="search" id="ordsearch" placeholder="🔎 Поиск по имени или телефону" value="${esc(ordQuery)}" autocomplete="off" style="margin-bottom:12px"><div id="obody"></div>`;
+  const si=document.getElementById('ordsearch');
+  si.oninput=()=>{ordQuery=si.value;updateOrdersBody();};
+  updateOrdersBody();
+}
+function updateOrdersBody(){
+  const wrap=document.getElementById('obody'); if(!wrap)return;
+  let list=collectOrders().filter(m=>m.l===loc);
+  if(onlyMine&&curMaster)list=list.filter(m=>(m.e.master||'')===curMaster);
+  const q=(ordQuery||'').trim().toLowerCase();
+  if(q){const dg=q.replace(/\D/g,'');list=list.filter(m=>{
+    const nameHit=(m.e.client||'').toLowerCase().indexOf(q)>=0;
+    const phoneHit=dg&&(m.e.phone||'').replace(/\D/g,'').indexOf(dg)>=0;
+    return nameHit||phoneHit;});}
+  const bydue=(a,b)=>{const ad=a.e.due||'9999',bd=b.e.due||'9999';if(ad!==bd)return ad<bd?-1:1;return a.ds<b.ds?1:-1;};
+  const work=list.filter(m=>{const st=m.e.status||'work';return st!=='ready'&&st!=='cancel';}).sort(bydue);
+  const ready=list.filter(m=>(m.e.status||'work')==='ready').sort(bydue);
+  const canc=list.filter(m=>(m.e.status||'work')==='cancel').sort(bydue);
+  if(!list.length){
+    wrap.innerHTML=q?`<div class="empty">Ничего не найдено на точке «${locName(loc)}»</div>`
+      :`<div class="empty">На точке «${locName(loc)}» заказов нет.<br><span style="font-size:12px">Заказ попадает сюда, когда при добавлении указан клиент, телефон, срок, комментарий или фото.</span></div>`;
+    return;
+  }
+  const over=work.filter(m=>m.e.due&&m.e.due<today()).length;
+  let out=`<div style="font-size:13px;color:var(--muted);margin:2px 2px 8px">🔧 В работе: <b>${work.length}</b>${over?` · <span style="color:#c0392b">просрочено: ${over}</span>`:''}</div>`;
+  out+=work.length?ordRows(work):`<div style="color:var(--muted);font-size:12.5px;padding:2px 2px 8px">Нет активных заказов.</div>`;
+  if(ready.length)out+=`<details class="nx" style="margin-top:14px"><summary>✅ Готовы — ждут выдачи (${ready.length})</summary><div style="margin-top:6px">${ordRows(ready)}</div></details>`;
+  if(canc.length)out+=`<details class="nx" style="margin-top:14px"><summary>❌ Отменённые (${canc.length})</summary><div style="margin-top:6px">${ordRows(canc)}</div></details>`;
+  wrap.innerHTML=out;
+  bindOCardSwipe();
+}
+
+function buildAddList(l){
+  let h='';
+  DATA.forEach(d=>{
+    h+=`<div class="cat-title" style="font-size:13px;margin:12px 2px 6px"><span class="em">${d.em}</span>${d.cat}</div>`;
+    d.items.forEach(it=>{
+      if(it.head||!it.tiers||!it.tiers.length)return;
+      const idx=d.items.indexOf(it);
+      it.tiers.forEach((t,ti)=>{
+        const p=priceOf(d.cat,idx,ti,t);
+        h+=`<div class="tier"><span class="tier-name">${it.name} — ${t[0]}</span>
+          <span class="price-use">${p.toLocaleString('ru')} ₽</span>
+          <button class="addbtn" data-l="${l}" data-c="${d.cat}" data-i="${idx}" data-t="${ti}">+</button></div>`;
+      });
+    });
+  });
+  return `<details class="nx" style="margin-top:10px"><summary>➕ Добавить услугу (${locName(l)})</summary><div style="margin-top:6px">${h}</div></details>`;
+}
+
+function locBlock(l,ds){
+  const full=dayArr(l,ds); const arr=mineFilter(full); const s=sums(arr);
+  let rows=arr.map(e=>entryRow(l,ds,e)).join('');
+  if(!arr.length)rows=`<div style="color:var(--muted);font-size:13px;padding:6px 0">Нет заказов.</div>`;
+  return `<div class="loc-head">📍 ${locName(l)}</div>${rows}
+    <div class="subtot">
+      <div class="totrow"><span class="g">Наличные</span><span class="g">${s.cash.toLocaleString('ru')} ₽</span></div>
+      <div class="totrow"><span class="b">Перевод</span><span class="b">${s.transfer.toLocaleString('ru')} ₽</span></div>
+      <div class="totrow"><span style="color:#6a4ea3">Картой</span><span style="color:#6a4ea3">${s.card.toLocaleString('ru')} ₽</span></div>
+      <div class="totrow"><span class="r">Не оплачено</span><span class="r">${s.unpaid.toLocaleString('ru')} ₽</span></div>
+      <div class="totrow big"><span>Получено ${locName(l)}</span><span>${s.received.toLocaleString('ru')} ₽</span></div>
+      <div class="totrow" style="color:var(--green)"><span>ЗП (40%)</span><span>${Math.round(s.total*RATE).toLocaleString('ru')} ₽</span></div>
+      ${masterBreakdownHTML(full)}
+    </div>
+    ${buildAddList(l)}`;
+}
+
+function renderDayDetail(){
+  const el=document.getElementById('daydetail'); if(!el)return;
+  const p=selDate.split('-');
+  let gReceived=0,gTotal=0;
+  let blocks='';
+  let allArr=[];
+  LOCS.forEach(x=>{const full=dayArr(x.k,selDate);allArr=allArr.concat(full);const s=sums(mineFilter(full));gReceived+=s.received;gTotal+=s.total;blocks+=locBlock(x.k,selDate);});
+  el.innerHTML=`<div class="shiftlog"><h3><b>${+p[2]} ${MON[+p[1]-1].toLowerCase()} ${p[0]}</b></h3>
+    ${blocks}
+    <div class="totals">
+      <div class="totrow"><span>Заказов на сумму (обе точки)</span><span>${gTotal.toLocaleString('ru')} ₽</span></div>
+      <div class="totrow big"><span>Получено за день</span><span>${gReceived.toLocaleString('ru')} ₽</span></div>
+      <div class="totrow big" style="color:var(--green)"><span>ЗП за день (40%)</span><span>${Math.round(gTotal*RATE).toLocaleString('ru')} ₽</span></div>
+      ${masterBreakdownHTML(allArr)}
+    </div>
+    <div class="bar"><button class="btn" onclick="window.print()">🖨 Распечатать день</button></div></div>`;
+  el.querySelectorAll('.addbtn').forEach(b=>b.onclick=()=>openAdd(b.dataset.l||loc,selDate,b.dataset.c,+b.dataset.i,+b.dataset.t));
+}
+
+/* ===== админка (каталог) ===== */
+let editTarget=null;
+function renderAdmin(){
+  let html="<div style='font-size:13px;color:var(--muted);margin:2px 2px 12px'>Добавляй и меняй категории, услуги, цены и нюансы. Всё сохраняется в общей базе.</div>";
+  DATA.forEach((d,ci)=>{
+    html+=`<div class='admcat'><div class='admcat-h'><span>${d.em||''} ${esc(d.cat)}</span><span><button onclick='editCat(${ci})'>✎</button><button onclick='delCat(${ci})'>🗑</button></span></div>`;
+    d.items.forEach((it,si)=>{
+      const sum=it.tiers.map(t=>esc(t[0])+' '+((t[2]||t[1]||0).toLocaleString('ru'))+'₽').join(' · ');
+      html+=`<div class='admsvc'><span class='asname'>${esc(it.name)}<br><small>${sum||'без цены'}</small></span><button onclick='editService(${ci},${si})'>✎</button><button onclick='delService(${ci},${si})'>🗑</button></div>`;
+    });
+    html+=`<button class='btn admadd' onclick='editService(${ci},-1)'>＋ услуга</button></div>`;
+  });
+  html+="<div class='bar'><button class='btn' onclick='addCategory()'>＋ Категория</button><button class='btn' onclick='resetCat()'>↺ Сбросить</button><button class='btn' onclick='lockApp()'>🔒 Заблокировать</button></div>";
+  html+="<div class='admcat' style='margin-top:18px'><div class='admcat-h'><span>👷 Мастера</span></div>";
+  const ms=mastersArr();
+  const act=ms.filter(m=>!m.hidden), arch=ms.filter(m=>m.hidden);
+  if(!ms.length)html+="<div style='font-size:12.5px;color:var(--muted);padding:6px 2px'>Пока нет мастеров. Добавь — и в смене можно будет выбирать, кто работает, а ЗП считается по каждому.</div>";
+  act.forEach(m=>{
+    html+=`<div class='admsvc'><span class='asname' style='display:flex;align-items:center;gap:10px'>${avatarHTML(m.id,34)}${esc(m.name)}</span>`
+      +`<button onclick="pickAvatar('${m.id}')">📷</button><button onclick="renameMaster('${m.id}')">✎</button><button onclick="archiveMaster('${m.id}')">📦</button></div>`;
+  });
+  html+="<button class='btn admadd' onclick='addMaster()'>＋ мастер</button>";
+  if(arch.length){
+    html+="<div style='font-size:12px;color:var(--muted);margin:12px 2px 4px'>Архив (не показываются в выборе, статистика сохранена):</div>";
+    arch.forEach(m=>{
+      html+=`<div class='admsvc' style='opacity:.65'><span class='asname' style='display:flex;align-items:center;gap:10px'>${avatarHTML(m.id,30)}${esc(m.name)}</span>`
+        +`<button onclick="restoreMaster('${m.id}')">♻</button><button onclick="delMaster('${m.id}')">🗑</button></div>`;
+    });
+  }
+  html+="</div>";
+  html+="<div class='admcat' style='margin-top:18px'><div class='admcat-h'><span>💾 Резервные копии</span></div>"
+    +"<div style='font-size:12.5px;color:var(--muted);padding:6px 2px 10px;line-height:1.5'>Данные хранятся в базе на сервере — при перезаписи index.html они не теряются. Сервер делает копию автоматически раз в день. Можно сохранить копию и к себе на телефон.</div>"
+    +"<div class='bar'><button class='btn' onclick='exportBackup()'>⬇️ Скачать копию</button>"
+    +"<label class='btn' style='text-align:center;cursor:pointer'>⬆️ Восстановить<input type='file' accept='application/json,.json' style='display:none' onchange='importBackupFile(this)'></label>"
+    +"<button class='btn' onclick='serverBackup(true)'>☁️ Бэкап сейчас</button></div></div>";
+  main.innerHTML=html;
+}
+function addMaster(){const n=prompt('Имя мастера:');if(!n||!n.trim())return;const a=mastersArr();a.push({id:'m'+Date.now()+Math.floor(Math.random()*1000),name:n.trim(),avatar:''});saveMasters(a);renderAdmin();buildMasterBar();}
+function renameMaster(id){const a=mastersArr();const m=a.find(x=>x.id===id);if(!m)return;const n=prompt('Имя мастера:',m.name);if(n===null)return;if(n.trim())m.name=n.trim();saveMasters(a);renderAdmin();buildMasterBar();}
+function archiveMaster(id){const a=mastersArr();const m=a.find(x=>x.id===id);if(!m)return;m.hidden=true;saveMasters(a);if(curMaster===id)setCurMaster('');renderAdmin();buildMasterBar();toast('📦 В архиве');}
+function restoreMaster(id){const a=mastersArr();const m=a.find(x=>x.id===id);if(!m)return;m.hidden=false;saveMasters(a);renderAdmin();buildMasterBar();toast('♻ Возвращён');}
+function delMaster(id){if(!confirm('Удалить мастера НАВСЕГДА? Его прошлые заказы станут «без мастера» и именная статистика пропадёт. Если нужно просто убрать из выбора — лучше «в архив».'))return;const a=mastersArr().filter(x=>x.id!==id);saveMasters(a);if(curMaster===id){setCurMaster('');}renderAdmin();buildMasterBar();}
+function pickAvatar(id){const inp=document.createElement('input');inp.type='file';inp.accept='image/*';inp.onchange=()=>{const f=inp.files&&inp.files[0];if(!f)return;compressAvatar(f,out=>{const a=mastersArr();const m=a.find(x=>x.id===id);if(!m)return;m.avatar=out;saveMasters(a);renderAdmin();buildMasterBar();toast('✓ Фото обновлено');});};inp.click();}
+function addCategory(){const n=prompt('Название категории:');if(!n)return;const em=prompt('Эмодзи (необязательно):','🧩')||'';DATA.push({cat:n.trim(),em:(em||'').trim(),items:[]});saveCat();renderAdmin();}
+function editCat(ci){const d=DATA[ci];const n=prompt('Название категории:',d.cat);if(n===null)return;if(n.trim())d.cat=n.trim();const em=prompt('Эмодзи:',d.em||'');if(em!==null)d.em=em.trim();saveCat();renderAdmin();}
+function delCat(ci){if(!confirm('Удалить категорию «'+DATA[ci].cat+'» со всеми услугами?'))return;DATA.splice(ci,1);saveCat();renderAdmin();}
+function delService(ci,si){if(!confirm('Удалить услугу «'+DATA[ci].items[si].name+'»?'))return;DATA[ci].items.splice(si,1);saveCat();renderAdmin();}
+function editService(ci,si){
+  editTarget={ci,si};
+  const isNew=si<0;
+  const it=isNew?{name:'',note:'',tiers:[]}:DATA[ci].items[si];
+  document.getElementById('e-title').textContent=(isNew?'Новая услуга — ':'Услуга — ')+DATA[ci].cat;
+  document.getElementById('e-name').value=it.name||'';
+  document.getElementById('e-note').value=(it.note||'').replace(/<br>/g,'\n');
+  document.getElementById('e-tiers').value=(it.tiers||[]).map(t=>t[0]+'='+(t[2]||t[1]||0)).join('\n');
+  document.getElementById('emodal').classList.add('open');
+}
+function closeEdit(){document.getElementById('emodal').classList.remove('open');editTarget=null;}
+function saveService(){
+  if(!editTarget)return;const ci=editTarget.ci,si=editTarget.si;
+  const name=document.getElementById('e-name').value.trim();
+  if(!name){alert('Введите название услуги');return;}
+  const note=document.getElementById('e-note').value.trim().replace(/\n/g,'<br>');
+  const tiers=document.getElementById('e-tiers').value.split('\n').map(l=>l.trim()).filter(l=>l).map(l=>{
+    const i=l.lastIndexOf('=');
+    if(i<0)return [l,0];
+    return [l.slice(0,i).trim(),parseInt(l.slice(i+1).replace(/\D/g,''),10)||0];
+  });
+  const item={name:name,note:note,tiers:tiers};
+  if(si<0)DATA[ci].items.push(item);else DATA[ci].items[si]=item;
+  saveCat();closeEdit();renderAdmin();
+}
+function resetCat(){if(!confirm('Сбросить каталог к стандартному? Твои изменения услуг и цен удалятся (история заказов останется).'))return;try{localStorage.removeItem('db:catalog');}catch(e){}remoteDel('db:catalog');setTimeout(()=>location.reload(),200);}
+
+/* ===== Резервные копии ===== */
+function allDataKeys(){const ks=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.indexOf('db:')===0&&k!=='db:auth'&&k!=='db:lastbackup')ks.push(k);}}catch(e){}return ks;}
+function collectAll(){const o={};allDataKeys().forEach(k=>{o[k]=localStorage.getItem(k);});return o;}
+function exportBackup(){
+  const payload={_app:'dombyta',_ver:1,_date:new Date().toISOString(),data:collectAll()};
+  const blob=new Blob([JSON.stringify(payload)],{type:'application/json'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url; a.download='dombyta-backup-'+today()+'.json'; document.body.appendChild(a); a.click();
+  setTimeout(()=>{URL.revokeObjectURL(url);a.remove();},600);
+  toast('💾 Копия сохранена');
+}
+function importBackupFile(input){
+  const f=input.files&&input.files[0]; if(!f){return;}
+  const rd=new FileReader();
+  rd.onload=()=>{
+    try{
+      const j=JSON.parse(rd.result);
+      const d=(j&&j.data&&typeof j.data==='object')?j.data:j;
+      const keys=Object.keys(d||{}).filter(k=>k.indexOf('db:')===0);
+      if(!keys.length){alert('В файле нет данных для восстановления');return;}
+      if(!confirm('Восстановить '+keys.length+' записей из копии? Записи с такими же ключами будут заменены.'))return;
+      keys.forEach(k=>{try{localStorage.setItem(k,d[k]);}catch(e){}remoteSet(k,d[k]);});
+      toast('✅ Восстановлено');
+      setTimeout(()=>location.reload(),500);
+    }catch(e){alert('Не удалось прочитать файл: '+e.message);}
+  };
+  rd.readAsText(f); input.value='';
+}
+function serverBackup(manual){
+  if(!SYNC.on){if(manual)toast('⚠ Синхронизация выключена');return;}
+  fetch(SYNC.url.replace('api.php','backup.php')+'?action=snapshot&token='+encodeURIComponent(SYNC.token))
+    .then(r=>r.json()).then(j=>{if(manual)toast(j&&j.ok?('☁️ Сохранено на сервере ('+(j.keys||0)+' зап.)'):'⚠ Бэкап не удался');})
+    .catch(()=>{if(manual)toast('⚠ backup.php недоступен');});
+}
+function autoBackup(){
+  try{if(localStorage.getItem('db:lastbackup')===today())return;}catch(e){}
+  serverBackup(false);
+  try{localStorage.setItem('db:lastbackup',today());}catch(e){}
+}
+
+function boot(){
+  search.oninput=render;
+  initCal();
+  buildLocBar();
+  buildMasterBar();
+  buildPills();
+  render();
+  autoBackup();
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden)return;
+    const m=document.getElementById('modal'),em=document.getElementById('emodal');
+    if((m&&m.classList.contains('open'))||(em&&em.classList.contains('open')))return;
+    pullAll(()=>{buildMasterBar();render();});
+  });
+}
+pullAll(boot);
+
+/* ===== вход по паролю ===== */
+const PASS='2588';
+function gateOk(){try{return localStorage.getItem('db:auth')==='1'}catch(e){return false}}
+function checkGate(){const v=(document.getElementById('gate-pass').value||'').trim();if(v===PASS){try{localStorage.setItem('db:auth','1')}catch(e){}const gp=document.getElementById('gate-pass');try{gp.blur();}catch(e){}document.getElementById('gate').classList.add('off');setTimeout(function(){window.scrollTo(0,0);},30);}else{document.getElementById('gate-err').textContent='Неверный пароль';}}
+function lockApp(){try{localStorage.removeItem('db:auth')}catch(e){}location.reload();}
+if(gateOk())document.getElementById('gate').classList.add('off');
+else{var gp=document.getElementById('gate-pass');gp.focus();setTimeout(function(){gp.focus();},200);}
+document.getElementById('gate-pass').addEventListener('keydown',e=>{if(e.key==='Enter')checkGate();});
+document.getElementById('gate-pass').addEventListener('input',e=>{if((e.target.value||'').trim()===PASS)checkGate();});
+</script>
+</body>
+</html>
